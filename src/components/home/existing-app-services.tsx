@@ -52,7 +52,7 @@ export default function ExistingAppServices({ services }: { services: Service[] 
     const items = PAIN_POINTS.filter((item) => publishedSlugs.has(item.serviceSlug))
 
     return (
-        <Section id="services" className="bg-surface border-border border-t pb-24 lg:pb-32">
+        <Section id="services" className="bg-light dark:bg-background border-border border-t">
             <SectionHeader
                 eyebrow="Nos autres services"
                 title={
