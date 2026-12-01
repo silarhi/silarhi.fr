@@ -2,7 +2,7 @@
  * JSON-LD Schema generators for the open-source page
  */
 
-import { getDocsUrl, type OpenSourcePackage } from '@/utils/open-source'
+import { getDocsUrl, getGitHubUrl, type OpenSourcePackage } from '@/utils/open-source'
 import { getCanonicalUrl } from '@/utils/url'
 
 import { COMPANY_INFO, generateBreadcrumbSchema, type ItemList, type Thing, type WebPage } from './index'
@@ -16,7 +16,8 @@ interface SoftwareSourceCode extends Thing {
 }
 
 /**
- * Generate a SoftwareSourceCode schema for a package: its documentation site describes it under the same `@id`
+ * Generate a SoftwareSourceCode schema for a package: its documentation site, when it has one, describes it under the
+ * same `@id`
  */
 function generatePackageSchema(pkg: OpenSourcePackage): SoftwareSourceCode {
     const url = getDocsUrl(pkg)
@@ -26,8 +27,8 @@ function generatePackageSchema(pkg: OpenSourcePackage): SoftwareSourceCode {
         name: pkg.name,
         description: pkg.description,
         url,
-        codeRepository: `https://github.com/silarhi/${pkg.slug}`,
-        programmingLanguage: 'PHP',
+        codeRepository: getGitHubUrl(pkg),
+        programmingLanguage: pkg.dockerImage ? 'Dockerfile' : 'PHP',
         license: 'https://opensource.org/licenses/MIT',
         author: { '@id': `${COMPANY_INFO.url}/#organization` },
     }

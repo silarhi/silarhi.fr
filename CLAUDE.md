@@ -93,7 +93,7 @@ This project uses **Next.js 16 App Router** (not Pages Router):
 - `src/app/projets/[slug]/page.tsx` - Dynamic project detail pages (+ `loading.tsx`)
 - `src/app/technologies/page.tsx` - Technologies index: the most used ones (by project count), then all of them A–Z; a technology without published project has no page and is left out
 - `src/app/technologies/[slug]/page.tsx` - Technology detail pages (projects using that tech, the service pages and the open-source packages tagged with it)
-- `src/app/open-source/page.tsx` - SILARHI's open-source packages, each linking to its documentation site (`<slug>.silarhi.dev`), GitHub and Packagist
+- `src/app/open-source/page.tsx` - SILARHI's open-source packages, each linking to its documentation site (`<slug>.silarhi.dev`, or its GitHub README while it has none), GitHub and Packagist (Docker Hub for the Docker images)
 - `src/app/[slug]/page.tsx` - Service pages, one per published file in `content/services/` (static, unknown slugs 404); `opengraph-image.tsx` next to it draws each page's share image (title + category, Montserrat Bold from `assets/fonts/`)
 - `src/app/contact/page.tsx` - Contact form with Formspree integration
 - `src/app/mentions-legales/page.tsx` - Legal notices page (forwards the old `#donnees-personnelles` and `#cookies` anchors to their new pages)
@@ -283,7 +283,7 @@ Forms use **react-hook-form** with a custom hook pattern:
 - `client.ts` - Client metadata handling
 - `url.ts` - Base/canonical URL helpers (`NEXT_PUBLIC_SITE_URL`, then `VERCEL_URL`, then localhost) and project filter query params
 - `employees.ts` - `getTotalEmployeeHours()` for the home page key figures
-- `open-source.ts` - The open-source packages (French descriptions, technology slugs). Add a package there after publishing its documentation site: the English registry is `packages.js` in github.com/silarhi/docs-kit
+- `open-source.ts` - The open-source packages (French descriptions, technology slugs). A package without documentation site yet has `docsSite: false`; once its site is published, add it to `packages.js` in github.com/silarhi/docs-kit (the English registry) and drop the flag
 - `analytics.ts` - Umami `track()` helper and the link classifier behind the goal events
 
 **Custom Rehype Plugins** (`src/lib/`):
