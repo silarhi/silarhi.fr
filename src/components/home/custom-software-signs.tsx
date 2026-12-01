@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import Callout from '@/components/ui/callout'
 import FadeInWhenVisible from '@/components/ui/fade-in-when-visible'
 import Section from '@/components/ui/section'
 import SectionHeader from '@/components/ui/section-header'
@@ -67,13 +68,13 @@ export default function CustomSoftwareSigns() {
                 ))}
             </div>
             <FadeInWhenVisible className="mx-auto mt-6 max-w-5xl">
-                <p className="bg-primary/10 dark:bg-primary-light/10 mb-0 rounded-xl px-6 py-5 text-lg">
+                <Callout>
                     À l'inverse,{' '}
                     <strong>
                         si un logiciel existant couvre 95 % de votre besoin, nous vous le dirons dès le premier échange.
                     </strong>{' '}
                     Nous ne développons pas pour développer.
-                </p>
+                </Callout>
             </FadeInWhenVisible>
         </Section>
     )

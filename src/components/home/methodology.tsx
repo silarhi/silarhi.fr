@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import Callout from '@/components/ui/callout'
 import FadeInWhenVisible from '@/components/ui/fade-in-when-visible'
 import Section from '@/components/ui/section'
 import SectionHeader from '@/components/ui/section-header'
@@ -74,12 +75,12 @@ export default function Methodology() {
                 ))}
             </ol>
             <FadeInWhenVisible className="mt-6">
-                <p className="bg-surface dark:bg-surface-elevated border-border mb-0 rounded-xl border px-6 py-5">
+                <Callout>
                     <strong>Et après ?</strong> Un contrat de{' '}
                     <Link href="/tierce-maintenance-applicative">maintenance applicative</Link> couvre les corrections,
                     la sécurité, les montées de version et les évolutions. La plupart de nos clients nous confient leur
                     application sur plusieurs années.
-                </p>
+                </Callout>
             </FadeInWhenVisible>
         </Section>
     )

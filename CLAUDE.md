@@ -206,6 +206,7 @@ The context provider lives in `src/providers/` (`theme-provider.tsx` for next-th
 - `mockup.tsx` - Device mockup (`LaptopMockup`)
 - `pagination.tsx` - Server-side pagination component
 - `project-scope-badge.tsx` - Specialized badge for project scope
+- `callout.tsx` - Highlighted paragraph on a light primary background (home page key messages)
 - `card-grid.tsx` - Wrapping row of cards (2 or 3 per row) that centers an incomplete last row, or a single card
 - `section.tsx` / `section-header.tsx` / `section-title.tsx` - Section layout components; `SectionHeader` takes an `eyebrow` (badge above the title) and a `description` (line under it), the same on every page
 
