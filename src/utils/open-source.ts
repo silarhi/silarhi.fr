@@ -1,15 +1,20 @@
 /**
- * Open-source packages maintained by SILARHI, each documented on its own site at https://<slug>.silarhi.dev.
+ * Open-source packages maintained by SILARHI, hosted on github.com/silarhi/<slug>, most of them documented on their
+ * own site at https://<slug>.silarhi.dev.
  *
- * The English registry of these sites is `packages.js` in github.com/silarhi/docs-kit: add a package there first,
- * then here with a French description.
+ * The English registry of these sites is `packages.js` in github.com/silarhi/docs-kit: when a package gets its site,
+ * add it there, then drop its `docsSite: false` here.
  */
 export interface OpenSourcePackage {
     slug: string
     name: string
     description: string
+    /** `false` while the package has no documentation site yet: its links then go to its GitHub README. */
+    docsSite?: false
     /** Composer package name, on Packagist. */
-    composer: string
+    composer?: string
+    /** Docker image, on Docker Hub, for a package not distributed with Composer. */
+    dockerImage?: string
     /** Slugs of the technology pages (`content/technologies`) that list the package. */
     technologies: string[]
 }
@@ -56,6 +61,32 @@ export const OPEN_SOURCE_PACKAGES: OpenSourcePackage[] = [
         technologies: ['symfony', 'php'],
     },
     {
+        slug: 'cap-bundle',
+        name: 'Cap Bundle',
+        description:
+            'Le CAPTCHA Cap (trycap.dev), auto-hébergé et sans Google, dans les formulaires Symfony : un type de champ, une contrainte de validation et un widget compatible Turbo.',
+        composer: 'silarhi/cap-bundle',
+        technologies: ['symfony', 'php'],
+    },
+    {
+        slug: 'voter-bundle',
+        name: 'Voter Bundle',
+        description:
+            'Les règles des voters Symfony écrites en attribut PHP sur la méthode qui les décide, puis compilées avec le conteneur.',
+        docsSite: false,
+        composer: 'silarhi/voter-bundle',
+        technologies: ['symfony', 'php'],
+    },
+    {
+        slug: 'app-js-bundle',
+        name: 'App JS Bundle',
+        description:
+            'Le pont entre Symfony et le JavaScript de l’application : initialisation par page en Twig, enums, constantes et formulaires PHP exportés en TypeScript.',
+        docsSite: false,
+        composer: 'silarhi/app-js-bundle',
+        technologies: ['symfony', 'twig'],
+    },
+    {
         slug: 'cursor-pagination',
         name: 'Cursor Pagination',
         description:
@@ -85,9 +116,32 @@ export const OPEN_SOURCE_PACKAGES: OpenSourcePackage[] = [
         composer: 'silarhi/qif-library',
         technologies: ['php'],
     },
+    {
+        slug: 'docker-php',
+        name: 'Docker PHP',
+        description:
+            'Images Docker PHP 8.2 à 8.6 prêtes pour la production : Apache, FrankenPHP, variantes Symfony et images CI Alpine.',
+        docsSite: false,
+        dockerImage: 'silarhi/php-apache',
+        technologies: ['docker', 'php'],
+    },
 ]
 
-export const getDocsUrl = (pkg: OpenSourcePackage) => `https://${pkg.slug}.silarhi.dev`
+export const getGitHubUrl = (pkg: OpenSourcePackage) => `https://github.com/silarhi/${pkg.slug}`
+
+export const getDocsUrl = (pkg: OpenSourcePackage) =>
+    pkg.docsSite === false ? `${getGitHubUrl(pkg)}#readme` : `https://${pkg.slug}.silarhi.dev`
+
+// Where the package is installed from: Packagist, or Docker Hub for an image
+export const getRegistryLink = (pkg: OpenSourcePackage) => {
+    if (pkg.composer) {
+        return { name: 'Packagist', url: `https://packagist.org/packages/${pkg.composer}` }
+    }
+    if (pkg.dockerImage) {
+        return { name: 'Docker Hub', url: `https://hub.docker.com/r/${pkg.dockerImage}` }
+    }
+    return undefined
+}
 
 export const getPackagesByTechnology = (technology: string) =>
     OPEN_SOURCE_PACKAGES.filter((pkg) => pkg.technologies.includes(technology))
