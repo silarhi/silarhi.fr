@@ -202,6 +202,7 @@ The context provider lives in `src/providers/` (`theme-provider.tsx` for next-th
 - `fade-in-when-visible.tsx` - CSS scroll-driven fade-in (server component)
 - `icons.tsx` - Centralized icon exports
 - `lightbox.tsx` - Image lightbox component
+- `learn-more.tsx` - Low-key "Pour en savoir plus : …" text link (home page links to the detail pages)
 - `mdx-image.tsx` - Image component for MDX content (`MDXImage`)
 - `mockup.tsx` - Device mockup (`LaptopMockup`)
 - `pagination.tsx` - Server-side pagination component

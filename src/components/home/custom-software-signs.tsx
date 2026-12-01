@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import Callout from '@/components/ui/callout'
 import FadeInWhenVisible from '@/components/ui/fade-in-when-visible'
+import LearnMore from '@/components/ui/learn-more'
 import Section from '@/components/ui/section'
 import SectionHeader from '@/components/ui/section-header'
 import iconProcess from '@/icons/process_0wew.svg'
@@ -76,6 +77,9 @@ export default function CustomSoftwareSigns() {
                     </strong>{' '}
                     plutôt que de vous vendre un développement.
                 </Callout>
+                <LearnMore href="/developpement-logiciel-sur-mesure" className="mt-4 text-center">
+                    notre approche du développement de logiciel métier sur mesure
+                </LearnMore>
             </FadeInWhenVisible>
         </Section>
     )
