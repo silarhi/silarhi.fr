@@ -56,6 +56,14 @@ export const OPEN_SOURCE_PACKAGES: OpenSourcePackage[] = [
         technologies: ['symfony', 'php'],
     },
     {
+        slug: 'cap-bundle',
+        name: 'Cap Bundle',
+        description:
+            'Le CAPTCHA Cap (trycap.dev), auto-hébergé et sans Google, dans les formulaires Symfony : un type de champ, une contrainte de validation et un widget compatible Turbo.',
+        composer: 'silarhi/cap-bundle',
+        technologies: ['symfony', 'php'],
+    },
+    {
         slug: 'cursor-pagination',
         name: 'Cursor Pagination',
         description:
