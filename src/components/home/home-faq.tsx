@@ -29,7 +29,7 @@ const QUESTIONS: Question[] = [
 
 export default function HomeFaq() {
     return (
-        <Section id="questions" className="bg-light dark:bg-background border-border border-t">
+        <Section id="questions" className="bg-surface border-border border-t">
             <div className="grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-14">
                 <FadeInWhenVisible className="flex flex-col gap-4">
                     <span className="text-primary dark:text-primary-light text-sm font-bold tracking-wide uppercase">

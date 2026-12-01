@@ -1,12 +1,15 @@
-import type { IconType } from 'react-icons'
+import Image from 'next/image'
 
 import FadeInWhenVisible from '@/components/ui/fade-in-when-visible'
-import { Layers, People, Spreadsheet, Wallet } from '@/components/ui/icons'
 import Section from '@/components/ui/section'
 import SectionHeader from '@/components/ui/section-header'
+import iconProcess from '@/icons/process_0wew.svg'
+import iconSavings from '@/icons/savings_d97f.svg'
+import iconSpreadsheets from '@/icons/spreadsheets_bh6n.svg'
+import iconTeamPermissions from '@/icons/team-permissions_1lrk.svg'
 
 interface Sign {
-    icon: IconType
+    illustration: string
     title: string
     description: string
 }
@@ -14,23 +17,23 @@ interface Sign {
 // When custom software is worth it (from the custom software service page)
 const SIGNS: Sign[] = [
     {
-        icon: Spreadsheet,
+        illustration: iconSpreadsheets,
         title: 'Vos fichiers Excel se recopient à la main',
         description: 'Plusieurs outils, des doubles saisies, et personne ne sait quelle version est la bonne.',
     },
     {
-        icon: Layers,
+        illustration: iconProcess,
         title: 'Votre façon de travailler est un atout',
         description:
             "Votre circuit de validation ou vos règles de calcul ne doivent pas s'aligner sur un outil générique.",
     },
     {
-        icon: People,
+        illustration: iconTeamPermissions,
         title: "Vos clients ou partenaires ont besoin d'un accès",
         description: 'Un espace dédié ou une API pour partager vos données sans échanges de fichiers.',
     },
     {
-        icon: Wallet,
+        illustration: iconSavings,
         title: 'Vos licences coûtent plus cher chaque année',
         description: "Plus cher, à terme, qu'un outil qui vous appartient.",
     },
@@ -51,11 +54,10 @@ export default function CustomSoftwareSigns() {
             <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
                 {SIGNS.map((sign, index) => (
                     <FadeInWhenVisible key={sign.title} delay={(index % 2) * 0.1} className="flex">
-                        <div className="bg-surface dark:bg-surface-elevated border-border flex w-full items-start gap-4 rounded-2xl border p-6">
-                            <sign.icon
-                                aria-hidden="true"
-                                className="text-primary dark:text-primary-light mt-1 size-6 shrink-0"
-                            />
+                        <div className="bg-surface dark:bg-surface-elevated border-border flex w-full flex-col gap-5 rounded-2xl border p-6 sm:flex-row sm:items-center">
+                            <div className="flex h-28 shrink-0 items-center justify-center sm:w-32">
+                                <Image src={sign.illustration} alt="" height={112} className="h-28 w-auto" />
+                            </div>
                             <div>
                                 <h3 className="text-foreground mb-1 text-lg font-bold">{sign.title}</h3>
                                 <p className="text-foreground/70 mb-0">{sign.description}</p>

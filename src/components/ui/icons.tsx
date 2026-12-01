@@ -14,7 +14,6 @@ import {
     LuFilter,
     LuHouse,
     LuLandmark,
-    LuLayers,
     LuMail,
     LuMapPin,
     LuMoon,
@@ -23,10 +22,7 @@ import {
     LuShieldCheck,
     LuSun,
     LuSunMoon,
-    LuTable,
     LuUser,
-    LuUsers,
-    LuWallet,
     LuX,
     LuZap,
 } from 'react-icons/lu'
@@ -39,7 +35,6 @@ export const Map = LuMapPin
 export const Clock = LuClock
 export const Phone = LuPhone
 export const Person = LuUser
-export const People = LuUsers
 export const Envelope = LuMail
 export const Check = LuCheck
 export const ChevronDown = LuChevronDown
@@ -55,9 +50,6 @@ export const Zap = LuZap
 export const Moon = LuMoon
 export const SunMoon = LuSunMoon
 export const Sun = LuSun
-export const Spreadsheet = LuTable
-export const Layers = LuLayers
-export const Wallet = LuWallet
 export const House = LuHouse
 export const Landmark = LuLandmark
 export const ShieldCheck = LuShieldCheck

@@ -27,7 +27,7 @@ const POINTS: ReactNode[] = [
 
 export default function TechnicalQuality() {
     return (
-        <Section id="technique" className="bg-surface border-border border-t">
+        <Section id="technique" className="bg-light dark:bg-background border-border border-t">
             <div className="grid items-center gap-12 lg:grid-cols-[6fr_5fr] lg:gap-14">
                 <FadeInWhenVisible className="flex flex-col gap-5">
                     <span className="text-primary dark:text-primary-light text-sm font-bold tracking-wide uppercase">
