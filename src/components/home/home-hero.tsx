@@ -14,12 +14,16 @@ export default function HomeHero() {
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
                 <div className="flex min-w-0 flex-col gap-6">
                     <div>
-                        <Badge variant="secondary">Développement d'applications web sur mesure à Toulouse</Badge>
+                        <Badge variant="secondary">Agence PHP &amp; Symfony</Badge>
                     </div>
+                    {/* Keeps the words of the page title (the query the home page ranks for); the pitch comes next */}
                     <h1 className="text-foreground mb-0 text-4xl font-bold text-balance lg:text-6xl">
+                        Développement d'applications web sur mesure à Toulouse
+                    </h1>
+                    <p className="text-foreground mb-0 text-2xl font-bold text-balance lg:text-3xl">
                         Un logiciel métier conçu pour vos processus,{' '}
                         <span className="text-primary dark:text-primary-light">pas l'inverse.</span>
-                    </h1>
+                    </p>
                     <p className="text-foreground/80 mb-0 text-lg leading-relaxed lg:text-xl">
                         Outils de gestion, portails clients, back-offices et API : nous concevons et développons des
                         applications web sur mesure pour les PME, ETI et grands comptes. Le code vous appartient.
