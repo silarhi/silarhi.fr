@@ -7,23 +7,24 @@ interface Question {
     answer: string
 }
 
-// Short versions of the custom software page's FAQ (that page carries the full answers and the FAQPage JSON-LD)
+// Written for the home page: the custom software page has its own FAQ (with the FAQPage JSON-LD), so these
+// questions and answers must not repeat it word for word
 const QUESTIONS: Question[] = [
     {
-        question: 'Combien coûte un logiciel sur mesure ?',
-        answer: "Il n'y a pas de tarif unique. Nous chiffrons au forfait après une phase d'analyse, sur un périmètre écrit et validé ensemble. Le devis est gratuit et sans engagement.",
+        question: 'Quel budget prévoir ?',
+        answer: 'Il dépend du nombre d’écrans, de vos règles métier et des outils à connecter. Après un premier échange, nous vous remettons un devis gratuit, au forfait.',
     },
     {
-        question: 'Combien de temps faut-il ?',
-        answer: 'Quelques semaines pour un premier périmètre utilisable, plusieurs mois pour une plateforme complète, livrée par lots.',
+        question: 'Quand pourrai-je utiliser l’application ?',
+        answer: 'Dès le premier lot : les premières fonctionnalités sont en ligne en quelques semaines, le reste arrive par étapes.',
     },
     {
-        question: 'À qui appartient le code ?',
-        answer: "À vous. Vous pouvez faire évoluer l'application avec nous ou avec une autre équipe.",
+        question: 'Puis-je changer de prestataire plus tard ?',
+        answer: 'Oui. Le code, le dépôt Git et les accès sont à votre nom : une autre équipe peut reprendre l’application sans repartir de zéro.',
     },
     {
-        question: 'Intervenez-vous en dehors de Toulouse ?',
-        answer: 'Oui, partout en France, à distance, avec des points réguliers en visioconférence et des déplacements quand le projet le demande.',
+        question: 'Travaillez-vous seulement avec des entreprises toulousaines ?',
+        answer: 'Non. Nous sommes basés à Toulouse mais nos clients sont partout en France : nous travaillons à distance et nous nous déplaçons quand le projet le demande.',
     },
 ]
 

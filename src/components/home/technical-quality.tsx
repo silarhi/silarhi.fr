@@ -7,21 +7,20 @@ import { Check } from '@/components/ui/icons'
 import Section from '@/components/ui/section'
 import iconProgramming from '@/icons/programming_65t2.svg'
 
-// What a technical lead checks before trusting us with an application
+// What a technical lead checks before trusting us with an application (worded differently from the custom software
+// page, which covers the same points)
 const POINTS: ReactNode[] = [
     <>
-        <strong>Symfony en version LTS</strong>, API Platform pour les API, PostgreSQL ou MySQL, React quand l'interface
-        le justifie
+        <strong>Symfony LTS et API Platform</strong>, PostgreSQL ou MySQL, React seulement là où l'interface en a besoin
     </>,
     <>
-        <strong>Tests automatisés et intégration continue</strong>, Docker pour des livraisons reproductibles
+        <strong>Chaque modification est testée</strong> par l'intégration continue avant d'être déployée
     </>,
     <>
-        <strong>Sécurité et RGPD</strong> : authentification, gestion fine des rôles, journalisation des actions
-        sensibles
+        <strong>Accès par rôles</strong>, actions sensibles tracées, données traitées dans le respect du RGPD
     </>,
     <>
-        <strong>Le code vous appartient</strong> : dépôt Git, documentation et accès vous sont remis
+        <strong>Tout est à votre nom</strong> : dépôt Git, documentation d'installation et accès
     </>,
 ]
 
@@ -34,11 +33,11 @@ export default function TechnicalQuality() {
                         Pour vos équipes techniques
                     </span>
                     <h2 className="text-foreground mb-0 text-3xl font-bold text-balance lg:text-4xl">
-                        Une application qui reste maintenable dans cinq ans, par nous ou par une autre équipe
+                        Un code que d'autres développeurs PHP pourront reprendre
                     </h2>
                     <p className="text-foreground/80 mb-0 text-lg">
-                        Nous construisons sur l'écosystème PHP le plus solide et nous publions nos propres outils en{' '}
-                        <Link href="/open-source">open source</Link>.
+                        Nos applications reposent sur des briques éprouvées et sur les pratiques que nous appliquons à
+                        nos propres bibliothèques <Link href="/open-source">open source</Link>.
                     </p>
                     <ul className="flex flex-col gap-3">
                         {POINTS.map((point, index) => (

@@ -71,9 +71,10 @@ export default function CustomSoftwareSigns() {
                 <Callout>
                     À l'inverse,{' '}
                     <strong>
-                        si un logiciel existant couvre 95 % de votre besoin, nous vous le dirons dès le premier échange.
+                        quand un logiciel du marché répond déjà à l'essentiel de votre besoin, nous vous le disons dès
+                        le premier échange
                     </strong>{' '}
-                    Nous ne développons pas pour développer.
+                    plutôt que de vous vendre un développement.
                 </Callout>
             </FadeInWhenVisible>
         </Section>
