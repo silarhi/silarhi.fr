@@ -1,5 +1,6 @@
 import FadeInWhenVisible from '@/components/ui/fade-in-when-visible'
 import { ChevronDown } from '@/components/ui/icons'
+import LearnMore from '@/components/ui/learn-more'
 import Section from '@/components/ui/section'
 
 interface Question {
@@ -59,6 +60,9 @@ export default function HomeFaq() {
                             </details>
                         ))}
                     </div>
+                    <LearnMore href="/developpement-logiciel-sur-mesure" className="mt-5">
+                        budget, délais et choix entre logiciel du marché et sur mesure
+                    </LearnMore>
                 </FadeInWhenVisible>
             </div>
         </Section>
