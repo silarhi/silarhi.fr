@@ -43,7 +43,7 @@ const STEPS: Step[] = [
 
 export default function Methodology() {
     return (
-        <Section id="methodologie" className="bg-surface border-border border-t">
+        <Section id="methodologie" className="bg-light dark:bg-background border-border border-t">
             <SectionHeader
                 eyebrow="Notre méthode"
                 title={

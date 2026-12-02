@@ -50,10 +50,10 @@ export default async function Page() {
             <CustomSoftwareSigns />
             <WhatWeBuild projectCount={projects.length} />
             <LongTermClients projects={projects} clientLinks={clientLinks} />
+            <ExistingAppServices services={services} />
             <Methodology />
             <TechnicalQuality />
             <HomeFaq />
-            <ExistingAppServices services={services} />
         </>
     )
 }
