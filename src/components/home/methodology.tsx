@@ -32,7 +32,7 @@ const STEPS: Step[] = [
         icon: iconDevelopment,
         title: 'Développement',
         description:
-            'Livré par lots : vous utilisez les premières fonctionnalités pendant que les suivantes se construisent.',
+            'Livré par lots\u00a0: vous utilisez les premières fonctionnalités pendant que les suivantes se construisent.',
     },
     {
         icon: iconDeployment,
@@ -76,7 +76,7 @@ export default function Methodology() {
             </ol>
             <FadeInWhenVisible className="mt-6">
                 <Callout>
-                    <strong>Et après ?</strong> Un contrat de{' '}
+                    <strong>Et après&nbsp;?</strong> Un contrat de{' '}
                     <Link href="/tierce-maintenance-applicative">maintenance applicative</Link> couvre les corrections,
                     la sécurité, les montées de version et les évolutions. La plupart de nos clients nous confient leur
                     application sur plusieurs années.

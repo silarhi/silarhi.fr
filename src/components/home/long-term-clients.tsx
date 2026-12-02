@@ -74,9 +74,9 @@ export default function LongTermClients({ projects, clientLinks }: LongTermClien
                     </h2>
                     <p className="mb-0 text-lg text-white/80">
                         Le meilleur indicateur d'un logiciel sur mesure réussi, c'est ce qui se passe après la mise en
-                        production. Sur nos {projects.length} projets, {supportedCount} sont accompagnés en continu :
-                        corrections, montées de version et nouvelles fonctionnalités, livrées sans interruption de
-                        service.
+                        production. Sur nos {projects.length} projets, {supportedCount} sont accompagnés en
+                        continu&nbsp;: corrections, montées de version et nouvelles fonctionnalités, livrées sans
+                        interruption de service.
                     </p>
                     <Link
                         href="/projets"
@@ -97,7 +97,7 @@ export default function LongTermClients({ projects, clientLinks }: LongTermClien
                                 </Link>
                                 <span className="text-secondary text-sm tabular-nums">depuis {client.since}</span>
                                 <span className="text-white/75">
-                                    {client.projectCount > 1 && `${client.projectCount} projets : `}
+                                    {client.projectCount > 1 && `${client.projectCount} projets\u00a0: `}
                                     {client.description}
                                 </span>
                             </li>

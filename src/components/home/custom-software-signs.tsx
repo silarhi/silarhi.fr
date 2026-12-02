@@ -45,7 +45,7 @@ export default function CustomSoftwareSigns() {
     return (
         <Section id="sur-mesure" className="bg-light dark:bg-background">
             <SectionHeader
-                eyebrow="Est-ce pour vous ?"
+                eyebrow="Est-ce pour vous&nbsp;?"
                 title={
                     <span>
                         Le sur mesure se justifie quand <span className="text-primary">un logiciel du marché</span> ne
