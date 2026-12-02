@@ -125,18 +125,25 @@ export default async function WhatWeBuild({ projectCount }: { projectCount: numb
                     </FadeInWhenVisible>
                 ))}
             </div>
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
                 {others.map(({ project, ...kind }, index) => (
                     <FadeInWhenVisible key={kind.projectSlug} delay={(index % 2) * 0.1} className="flex">
                         <Link
                             href={`/projets/${project.slug}`}
                             data-analytics-event="project-view"
                             data-analytics-slug={project.slug}
-                            className="bg-surface dark:bg-surface-elevated border-border hover:border-primary/40 group flex w-full flex-col gap-2 rounded-2xl border p-6 text-inherit shadow-sm transition-[border-color,box-shadow] hover:no-underline hover:shadow-md"
+                            className="bg-surface dark:bg-surface-elevated border-border hover:border-primary/40 group flex w-full flex-col gap-2 rounded-2xl border p-5 text-inherit md:p-6 shadow-sm transition-[border-color,box-shadow] hover:no-underline hover:shadow-md"
                         >
-                            <span className="text-foreground text-lg font-bold">{kind.title}</span>
+                            {/* On phones the arrow sits by the title instead of a "Voir le projet" line */}
+                            <span className="text-foreground flex items-center justify-between gap-3 text-lg font-bold">
+                                {kind.title}
+                                <ArrowRight
+                                    aria-hidden="true"
+                                    className="text-primary dark:text-primary-light size-4 shrink-0 md:hidden"
+                                />
+                            </span>
                             <span className="text-foreground/70">{kind.description}</span>
-                            <span className="text-primary dark:text-primary-light mt-auto inline-flex items-center gap-2 pt-2 font-medium">
+                            <span className="text-primary dark:text-primary-light mt-auto hidden items-center gap-2 pt-2 font-medium md:inline-flex">
                                 Voir le projet
                                 <ArrowRight
                                     aria-hidden="true"

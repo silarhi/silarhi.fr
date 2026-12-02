@@ -60,7 +60,8 @@ export default function Methodology() {
                             delay={index * 0.1}
                             className="bg-surface dark:bg-surface-elevated border-border flex w-full flex-col gap-4 rounded-2xl border p-6 shadow-sm"
                         >
-                            <div className="flex h-32 items-center justify-center">
+                            {/* Hidden on phones, where the four stacked cards would take more than two screens */}
+                            <div className="hidden h-32 items-center justify-center sm:flex">
                                 <Image src={step.icon} alt="" height={128} className="h-32 w-auto" />
                             </div>
                             <div className="flex items-center gap-3">
