@@ -1,5 +1,7 @@
+import Link from 'next/link'
+
 import FadeInWhenVisible from '@/components/ui/fade-in-when-visible'
-import { ChevronDown } from '@/components/ui/icons'
+import { ArrowRight, ChevronDown } from '@/components/ui/icons'
 import LearnMore from '@/components/ui/learn-more'
 import Section from '@/components/ui/section'
 
@@ -31,7 +33,7 @@ const QUESTIONS: Question[] = [
 
 export default function HomeFaq() {
     return (
-        <Section id="questions" className="bg-surface border-border border-t">
+        <Section id="questions" className="bg-light dark:bg-background border-border border-t">
             <div className="grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-14">
                 <FadeInWhenVisible className="flex flex-col gap-4">
                     <span className="text-primary dark:text-primary-light text-sm font-bold tracking-wide uppercase">
@@ -60,7 +62,20 @@ export default function HomeFaq() {
                             </details>
                         ))}
                     </div>
-                    <LearnMore href="/developpement-logiciel-sur-mesure" className="mt-5">
+                    {/* The last section before the contact banner: invite the question rather than send readers away */}
+                    <p className="text-foreground mt-6 mb-0 text-lg font-bold">
+                        Votre question n'y est pas ?{' '}
+                        <Link
+                            href="/contact"
+                            className="text-primary dark:text-primary-light inline-flex items-center gap-1"
+                            data-analytics-event="cta"
+                            data-analytics-location="home-faq"
+                        >
+                            Posez-la-nous
+                            <ArrowRight aria-hidden="true" className="size-4" />
+                        </Link>
+                    </p>
+                    <LearnMore href="/developpement-logiciel-sur-mesure" className="mt-3">
                         budget, délais et choix entre logiciel du marché et sur mesure
                     </LearnMore>
                 </FadeInWhenVisible>
