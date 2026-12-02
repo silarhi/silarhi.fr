@@ -20,7 +20,7 @@ const POINTS: ReactNode[] = [
         <strong>Accès par rôles</strong>, actions sensibles tracées, données traitées dans le respect du RGPD
     </>,
     <>
-        <strong>Tout est à votre nom</strong> : dépôt Git, documentation d'installation et accès
+        <strong>Tout est à votre nom</strong>&nbsp;: dépôt Git, documentation d'installation et accès
     </>,
 ]
 
@@ -49,7 +49,7 @@ export default function TechnicalQuality() {
                     </ul>
                 </FadeInWhenVisible>
                 <FadeInWhenVisible delay={0.1} className="flex justify-center">
-                    <Image src={iconProgramming} alt="" className="h-auto w-full max-w-md" />
+                    <Image src={iconProgramming} alt="" className="h-auto w-full max-w-64 lg:max-w-md" />
                 </FadeInWhenVisible>
             </div>
         </Section>

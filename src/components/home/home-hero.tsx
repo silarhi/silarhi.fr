@@ -25,8 +25,8 @@ export default function HomeHero() {
                         <span className="text-primary dark:text-primary-light">pas l'inverse.</span>
                     </p>
                     <p className="text-foreground/80 mb-0 text-lg leading-relaxed lg:text-xl">
-                        Outils de gestion, portails clients, back-offices et API : nous concevons et développons des
-                        applications web sur mesure pour les PME, ETI et grands comptes. Le code vous appartient.
+                        Outils de gestion, portails clients, back-offices et API&nbsp;: nous concevons et développons
+                        des applications web sur mesure pour les PME, ETI et grands comptes. Le code vous appartient.
                     </p>
                     <div className="flex flex-col gap-3 sm:flex-row">
                         <Button

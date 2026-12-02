@@ -14,20 +14,20 @@ interface Question {
 // questions and answers must not repeat it word for word
 const QUESTIONS: Question[] = [
     {
-        question: 'Quel budget prévoir ?',
+        question: 'Quel budget prévoir\u00a0?',
         answer: 'Il dépend du nombre d’écrans, de vos règles métier et des outils à connecter. Après un premier échange, nous vous remettons un devis gratuit, au forfait.',
     },
     {
-        question: 'Quand pourrai-je utiliser l’application ?',
-        answer: 'Dès le premier lot : les premières fonctionnalités sont en ligne en quelques semaines, le reste arrive par étapes.',
+        question: 'Quand pourrai-je utiliser l’application\u00a0?',
+        answer: 'Dès le premier lot\u00a0: les premières fonctionnalités sont en ligne en quelques semaines, le reste arrive par étapes.',
     },
     {
-        question: 'Puis-je changer de prestataire plus tard ?',
-        answer: 'Oui. Le code, le dépôt Git et les accès sont à votre nom : une autre équipe peut reprendre l’application sans repartir de zéro.',
+        question: 'Puis-je changer de prestataire plus tard\u00a0?',
+        answer: 'Oui. Le code, le dépôt Git et les accès sont à votre nom\u00a0: une autre équipe peut reprendre l’application sans repartir de zéro.',
     },
     {
-        question: 'Travaillez-vous seulement avec des entreprises toulousaines ?',
-        answer: 'Non. Nous sommes basés à Toulouse mais nos clients sont partout en France : nous travaillons à distance et nous nous déplaçons quand le projet le demande.',
+        question: 'Travaillez-vous seulement avec des entreprises toulousaines\u00a0?',
+        answer: 'Non. Nous sommes basés à Toulouse mais nos clients sont partout en France\u00a0: nous travaillons à distance et nous nous déplaçons quand le projet le demande.',
     },
 ]
 
@@ -64,7 +64,7 @@ export default function HomeFaq() {
                     </div>
                     {/* The last section before the contact banner: invite the question rather than send readers away */}
                     <p className="text-foreground mt-6 mb-0 text-lg font-bold">
-                        Votre question n'y est pas ?{' '}
+                        Votre question n'y est pas&nbsp;?{' '}
                         <Link
                             href="/contact"
                             className="text-primary dark:text-primary-light inline-flex items-center gap-1"

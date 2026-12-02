@@ -109,12 +109,16 @@ export default async function WhatWeBuild({ projectCount }: { projectCount: numb
                             <span className="flex flex-1 flex-col gap-2 p-6">
                                 <span className="text-foreground text-xl font-bold">{kind.title}</span>
                                 <span className="text-foreground/70">{kind.description}</span>
-                                <span className="text-primary dark:text-primary-light mt-auto inline-flex items-center gap-2 pt-2 font-medium">
-                                    Exemple : {project.name ?? project.title}, pour {project.client.name}
-                                    <ArrowRight
-                                        aria-hidden="true"
-                                        className="size-4 shrink-0 transition-transform group-hover:translate-x-1"
-                                    />
+                                {/* Inline arrow kept with the client name, so it follows the text when the line wraps */}
+                                <span className="text-primary dark:text-primary-light mt-auto pt-2 font-medium">
+                                    Exemple&nbsp;: {project.name ?? project.title}, pour{' '}
+                                    <span className="whitespace-nowrap">
+                                        {project.client.name}
+                                        <ArrowRight
+                                            aria-hidden="true"
+                                            className="ml-2 inline size-4 align-[-0.125em] transition-transform group-hover:translate-x-1"
+                                        />
+                                    </span>
                                 </span>
                             </span>
                         </Link>

@@ -118,7 +118,7 @@ export default function AppIllustration() {
                 </div>
             </div>
             <figcaption className="text-foreground/70 text-center text-sm">
-                Votre activité, vos écrans, vos règles : chaque application est dessinée pour son métier.
+                Votre activité, vos écrans, vos règles&nbsp;: chaque application est dessinée pour son métier.
             </figcaption>
         </figure>
     )

@@ -13,7 +13,7 @@ export interface LearnMoreProps {
 export default function LearnMore({ href, children, className }: LearnMoreProps) {
     return (
         <p className={cn('text-foreground/70 mb-0', className)}>
-            Pour en savoir plus :{' '}
+            Pour en savoir plus&nbsp;:{' '}
             <Link href={href} className="underline underline-offset-4">
                 {children}
             </Link>

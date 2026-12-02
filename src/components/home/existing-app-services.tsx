@@ -20,28 +20,28 @@ const PAIN_POINTS: PainPoint[] = [
         serviceSlug: 'reprise-application-web-existante',
         situation: 'Votre prestataire ne répond plus',
         title: "Reprise d'application",
-        pain: "Code sans documentation, versions obsolètes, personne pour expliquer pourquoi tel écran fonctionne ainsi : chaque correction devient un risque et plus personne n'ose toucher à l'application. Nous l'auditons, la remettons à niveau et reprenons les évolutions, sans tout réécrire.",
+        pain: "Code sans documentation, versions obsolètes, personne pour expliquer pourquoi tel écran fonctionne ainsi\u00a0: chaque correction devient un risque et plus personne n'ose toucher à l'application. Nous l'auditons, la remettons à niveau et reprenons les évolutions, sans tout réécrire.",
         action: 'Reprendre mon application',
     },
     {
         serviceSlug: 'tierce-maintenance-applicative',
         situation: "Votre application tourne, mais personne ne s'en occupe",
         title: 'Maintenance applicative (TMA)',
-        pain: "Les bugs traînent, la montée de version PHP est repoussée d'année en année et les failles de sécurité s'accumulent. Une application en production a besoin de quelqu'un qui la connaît : nous prenons en charge corrections, sécurité, montées de version et évolutions, dans la durée.",
+        pain: "Les bugs traînent, la montée de version PHP est repoussée d'année en année et les failles de sécurité s'accumulent. Une application en production a besoin de quelqu'un qui la connaît\u00a0: nous prenons en charge corrections, sécurité, montées de version et évolutions, dans la durée.",
         action: 'Confier la maintenance',
     },
     {
         serviceSlug: 'modernisation-interface-symfony',
         situation: 'Vos utilisateurs subissent une interface datée',
         title: "Modernisation de l'interface",
-        pain: "Pages qui se rechargent à chaque clic, jQuery partout, un front JavaScript qui double chaque développement : l'outil ralentit vos équipes au lieu de les aider. Nous modernisons l'interface avec Symfony UX et Turbo, écran par écran, sans arrêter l'application.",
+        pain: "Pages qui se rechargent à chaque clic, jQuery partout, un front JavaScript qui double chaque développement\u00a0: l'outil ralentit vos équipes au lieu de les aider. Nous modernisons l'interface avec Symfony UX et Turbo, écran par écran, sans arrêter l'application.",
         action: 'Moderniser mon interface',
     },
     {
         serviceSlug: 'integration-flux-bancaires',
         situation: 'Votre trésorerie passe par des copier-coller',
         title: 'Intégration de flux bancaires',
-        pain: 'Relevés téléchargés à la main, virements ressaisis, rapprochements dans un tableur : des heures perdues chaque semaine et des erreurs difficiles à retrouver. Nous connectons votre application à vos banques (EBICS, CFONB, SEPA) pour importer, envoyer et lettrer automatiquement.',
+        pain: 'Relevés téléchargés à la main, virements ressaisis, rapprochements dans un tableur\u00a0: des heures perdues chaque semaine et des erreurs difficiles à retrouver. Nous connectons votre application à vos banques (EBICS, CFONB, SEPA) pour importer, envoyer et lettrer automatiquement.',
         action: 'Automatiser mes flux',
     },
 ]
@@ -57,7 +57,7 @@ export default function ExistingAppServices({ services }: { services: Service[] 
                 eyebrow="Nos autres services"
                 title={
                     <span>
-                        Votre application <span className="text-primary">existe déjà</span> ?
+                        Votre application <span className="text-primary">existe déjà</span>&nbsp;?
                     </span>
                 }
             />
