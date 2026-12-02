@@ -55,9 +55,10 @@ export default function CustomSoftwareSigns() {
             />
             <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
                 {SIGNS.map((sign, index) => (
+                    // Illustrations from sm up only: on phones they doubled the height of each card
                     <FadeInWhenVisible key={sign.title} delay={(index % 2) * 0.1} className="flex">
                         <div className="bg-surface dark:bg-surface-elevated border-border flex w-full flex-col gap-5 rounded-2xl border p-6 sm:flex-row sm:items-center">
-                            <div className="flex h-28 shrink-0 items-center justify-center sm:w-32">
+                            <div className="hidden h-28 shrink-0 items-center justify-center sm:flex sm:w-32">
                                 <Image src={sign.illustration} alt="" height={112} className="h-28 w-auto" />
                             </div>
                             <div>

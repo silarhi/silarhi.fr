@@ -48,8 +48,9 @@ export default function TechnicalQuality() {
                         ))}
                     </ul>
                 </FadeInWhenVisible>
-                <FadeInWhenVisible delay={0.1} className="flex justify-center">
-                    <Image src={iconProgramming} alt="" className="h-auto w-full max-w-64 lg:max-w-md" />
+                {/* Decorative: shown next to the list on large screens only */}
+                <FadeInWhenVisible delay={0.1} className="hidden justify-center lg:flex">
+                    <Image src={iconProgramming} alt="" className="h-auto w-full max-w-md" />
                 </FadeInWhenVisible>
             </div>
         </Section>
