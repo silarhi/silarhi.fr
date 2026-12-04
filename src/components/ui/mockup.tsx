@@ -37,6 +37,10 @@ export function LaptopMockup({ src, alt, blurDataURL }: LaptopMockupProps) {
                             placeholder={blurDataURL ? 'blur' : 'empty'}
                             blurDataURL={blurDataURL}
                         />
+                        {/* Touch screens have no hover to reveal the zoom hint below: a corner badge stays visible there */}
+                        <span className="pointer-events-none absolute right-2 bottom-2 hidden rounded-full bg-white/90 p-2 shadow-md pointer-coarse:flex">
+                            <Expand className="size-4 text-gray-800" aria-hidden="true" />
+                        </span>
                     </span>
                 </span>
                 <span className="relative mx-auto block h-5.25 max-w-149.25 rounded-t-sm rounded-b-xl bg-gray-900 dark:bg-gray-700">

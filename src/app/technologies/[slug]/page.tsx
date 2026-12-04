@@ -85,7 +85,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                 pretitle={
                     <Link
                         href="/technologies"
-                        className="group text-foreground/80 hover:text-primary inline-flex min-h-6 items-center gap-2 text-sm transition-colors"
+                        className="tap-target group text-foreground/80 hover:text-primary inline-flex min-h-6 items-center gap-2 text-sm transition-colors"
                     >
                         <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
                         Toutes les technologies
@@ -116,7 +116,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                                     href={technology.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-primary hover:text-primary-dark group inline-flex items-center gap-2 font-medium transition-colors"
+                                    className="tap-target text-primary hover:text-primary-dark group inline-flex items-center gap-2 font-medium transition-colors"
                                 >
                                     Visiter le site officiel
                                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -193,7 +193,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                     <div className="mt-12 text-center">
                         <Link
                             href={`/projets?technology=${slug}`}
-                            className="text-primary hover:text-primary-dark group inline-flex items-center gap-2 text-lg font-medium transition-colors"
+                            className="tap-target text-primary hover:text-primary-dark group inline-flex items-center gap-2 text-lg font-medium transition-colors"
                         >
                             Voir les {totalProjects} projets avec {technology.name}
                             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -209,7 +209,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                     <div className="mt-12 text-center">
                         <Link
                             href="/open-source"
-                            className="text-primary hover:text-primary-dark group inline-flex items-center gap-2 text-lg font-medium transition-colors"
+                            className="tap-target text-primary hover:text-primary-dark group inline-flex items-center gap-2 text-lg font-medium transition-colors"
                         >
                             Tous nos packages open source
                             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />

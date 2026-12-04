@@ -14,7 +14,7 @@ export default function LearnMore({ href, children, className }: LearnMoreProps)
     return (
         <p className={cn('text-foreground/70 mb-0', className)}>
             Pour en savoir plus&nbsp;:{' '}
-            <Link href={href} className="underline underline-offset-4">
+            <Link href={href} className="tap-target underline underline-offset-4">
                 {children}
             </Link>
         </p>

@@ -80,7 +80,7 @@ export default function LongTermClients({ projects, clientLinks }: LongTermClien
                     </p>
                     <Link
                         href="/projets"
-                        className="font-bold text-white underline underline-offset-4 hover:text-secondary"
+                        className="tap-target font-bold text-white underline underline-offset-4 hover:text-secondary"
                     >
                         Voir tous les projets
                     </Link>
@@ -92,7 +92,10 @@ export default function LongTermClients({ projects, clientLinks }: LongTermClien
                                 key={client.clientSlug}
                                 className="grid gap-x-6 gap-y-1 border-b border-white/20 py-4 sm:grid-cols-[minmax(0,1.1fr)_7rem_minmax(0,1.6fr)] sm:items-baseline"
                             >
-                                <Link href={client.link} className="text-lg font-bold text-white hover:text-secondary">
+                                <Link
+                                    href={client.link}
+                                    className="tap-target text-lg font-bold text-white hover:text-secondary"
+                                >
                                     {client.label}
                                 </Link>
                                 <span className="text-secondary text-sm tabular-nums">depuis {client.since}</span>
