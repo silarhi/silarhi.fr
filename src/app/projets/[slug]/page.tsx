@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <Section className="bg-surface pt-32 pb-16 lg:pt-40 lg:pb-24">
                 <Link
                     href="/projets"
-                    className="group text-foreground/80 hover:text-primary mb-8 inline-flex min-h-6 items-center gap-2 text-sm transition-colors"
+                    className="tap-target group text-foreground/80 hover:text-primary mb-8 inline-flex min-h-6 items-center gap-2 text-sm transition-colors"
                 >
                     <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
                     Retour aux projets
@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                     href={project.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-primary hover:text-primary-dark group inline-flex items-center gap-2 font-medium transition-colors"
+                                    className="tap-target text-primary hover:text-primary-dark group inline-flex items-center gap-2 font-medium transition-colors"
                                 >
                                     Voir le projet en ligne
                                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -211,7 +211,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             <div className="border-border mt-6 border-t pt-6">
                                 <Link
                                     href={`/projets?client=${project.client.slug}`}
-                                    className="text-primary hover:text-primary-dark group inline-flex items-center gap-2 font-medium transition-colors"
+                                    className="tap-target text-primary hover:text-primary-dark group inline-flex items-center gap-2 font-medium transition-colors"
                                 >
                                     Voir les {clientProjects.length} projets {project.client.name}
                                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

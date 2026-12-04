@@ -176,7 +176,7 @@ export default function Navbar({ services }: NavbarProps) {
                                 ref={menuToggleRef}
                                 type="button"
                                 className={cn(
-                                    'cursor-pointer rounded-lg p-2 text-inherit transition-colors duration-200',
+                                    'cursor-pointer rounded-lg p-2 text-inherit transition-colors duration-200 pointer-coarse:p-3',
                                     'hover:bg-primary/10 dark:hover:bg-primary-light/10'
                                 )}
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -277,7 +277,7 @@ export default function Navbar({ services }: NavbarProps) {
                             ref={closeButtonRef}
                             type="button"
                             className={cn(
-                                'cursor-pointer rounded-lg p-2 transition-colors duration-200',
+                                'cursor-pointer rounded-lg p-2 transition-colors duration-200 pointer-coarse:p-3',
                                 'hover:bg-primary/10 dark:hover:bg-primary-light/10'
                             )}
                             onClick={() => setMobileMenuOpen(false)}

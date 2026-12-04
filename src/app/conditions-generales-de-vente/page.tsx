@@ -21,7 +21,11 @@ export default function Page() {
             title="Conditions générales de vente"
             lead="Les conditions qui encadrent les prestations réalisées par SILARHI pour ses clients."
             actions={
-                <a href="/pdf/CGV.pdf" download className="inline-flex items-center gap-1.5 text-sm font-medium">
+                <a
+                    href="/pdf/CGV.pdf"
+                    download
+                    className="tap-target inline-flex items-center gap-1.5 text-sm font-medium"
+                >
                     <Download aria-hidden="true" />
                     Télécharger au format PDF
                 </a>

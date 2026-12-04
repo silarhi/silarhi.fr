@@ -117,14 +117,14 @@ export default function Footer() {
                                 <p className="text-dark-foreground/80 dark:text-dark-foreground/90 mb-0">
                                     <a
                                         href={`tel:${COMPANY_INFO.telephone}`}
-                                        className="hover:text-secondary text-inherit transition-colors"
+                                        className="hover:text-secondary text-inherit transition-colors pointer-coarse:inline-block pointer-coarse:py-2.5"
                                     >
                                         {COMPANY_INFO.telephoneDisplay}
                                     </a>
                                     <br />
                                     <a
                                         href={`mailto:${COMPANY_INFO.email}`}
-                                        className="hover:text-secondary text-inherit transition-colors"
+                                        className="hover:text-secondary text-inherit transition-colors pointer-coarse:inline-block pointer-coarse:py-2.5"
                                     >
                                         {COMPANY_INFO.email}
                                     </a>
@@ -135,7 +135,7 @@ export default function Footer() {
                             {footerSections.map((section) => (
                                 <div key={section.title}>
                                     <h2 className="mb-4 text-base font-bold">{section.title}</h2>
-                                    <div className="space-y-2">
+                                    <div className="space-y-2 pointer-coarse:space-y-0">
                                         {section.links.map((link) => (
                                             <Link
                                                 key={link.href}
@@ -144,7 +144,7 @@ export default function Footer() {
                                                     ? { target: '_blank', rel: 'noopener noreferrer' }
                                                     : {})}
                                                 className={cn(
-                                                    'hover:text-secondary text-dark-foreground/80 dark:text-dark-foreground/90 block transition-colors'
+                                                    'hover:text-secondary text-dark-foreground/80 dark:text-dark-foreground/90 block transition-colors pointer-coarse:py-2'
                                                 )}
                                             >
                                                 {link.label}

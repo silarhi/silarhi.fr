@@ -99,7 +99,7 @@ function InfoSection() {
         {
             icon: Phone,
             content: (
-                <a href={`tel:${COMPANY_INFO.telephone}`} className="py-1">
+                <a href={`tel:${COMPANY_INFO.telephone}`} className="tap-target py-1">
                     {COMPANY_INFO.telephoneDisplay}
                 </a>
             ),
@@ -107,7 +107,7 @@ function InfoSection() {
         {
             icon: Envelope,
             content: (
-                <a href={`mailto:${COMPANY_INFO.email}`} className="py-1">
+                <a href={`mailto:${COMPANY_INFO.email}`} className="tap-target py-1">
                     {COMPANY_INFO.email}
                 </a>
             ),

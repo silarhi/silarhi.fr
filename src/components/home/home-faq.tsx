@@ -46,19 +46,15 @@ export default function HomeFaq() {
                 <FadeInWhenVisible delay={0.1}>
                     <div className="border-border border-t">
                         {QUESTIONS.map((item, index) => (
-                            <details
-                                key={item.question}
-                                open={index === 0}
-                                className="border-border group border-b py-5"
-                            >
-                                <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                            <details key={item.question} open={index === 0} className="border-border group border-b">
+                                <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
                                     {item.question}
                                     <ChevronDown
                                         aria-hidden="true"
                                         className="size-5 shrink-0 transition-transform group-open:rotate-180"
                                     />
                                 </summary>
-                                <p className="text-foreground/70 mt-3 mb-0">{item.answer}</p>
+                                <p className="text-foreground/70 -mt-2 mb-0 pb-5">{item.answer}</p>
                             </details>
                         ))}
                     </div>
@@ -67,7 +63,7 @@ export default function HomeFaq() {
                         Votre question n'y est pas&nbsp;?{' '}
                         <Link
                             href="/contact"
-                            className="text-primary dark:text-primary-light inline-flex items-center gap-1"
+                            className="tap-target text-primary dark:text-primary-light inline-flex items-center gap-1"
                             data-analytics-event="cta"
                             data-analytics-location="home-faq"
                         >
