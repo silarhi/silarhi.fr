@@ -88,7 +88,7 @@ Fix any issues reported by knip before considering the code quality checks compl
 
 This project uses **Next.js 16 App Router** (not Pages Router):
 
-- `src/app/page.tsx` - Home page
+- `src/app/page.tsx` - Home page, centred on custom business software: its sections live in `src/components/home/` (hero with a CSS-drawn app illustration, when custom software makes sense, kinds of applications with case studies, long-term clients, the services for an existing application, method, technical points, then the FAQ, which ends on a contact link just before the footer banner)
 - `src/app/projets/page.tsx` - Projects listing with search, filters (`technology`, `category`, `industry`, `client`) and pagination, all driven by query params
 - `src/app/projets/[slug]/page.tsx` - Dynamic project detail pages (+ `loading.tsx`)
 - `src/app/technologies/page.tsx` - Technologies index: the most used ones (by project count), then all of them A–Z; a technology without published project has no page and is left out
@@ -118,13 +118,13 @@ Dynamic routes (`projets/[slug]`, `technologies/[slug]`, `[slug]`) are pre-rende
 
 `src/utils/analytics.ts` holds the `track()` helper and a delegated click listener, registered by `<Analytics />` (`src/components/analytics.tsx`, mounted in the root layout with the Umami script) and classifying links by their href. Tracked elements are marked with our own attributes, the same convention on all the owner's sites: `data-analytics-event="<name>"` plus one `data-analytics-<prop>="<value>"` per property (e.g. `data-analytics-event="cta" data-analytics-location="header"`); the listener collects them and calls `track(name, data)`. Only `analytics.ts` knows about `window.umami`, so the markup never names the analytics tool. Never use Umami's `data-umami-event`: its click handler calls `preventDefault()` then sets `location.href`, which turns a `next/link` navigation into a full reload. Each event is a goal to create in Umami (Reports → Goals, type "Event"):
 
-| Event            | Where it fires                                                                                                                                        | Data                                                                                                                                  |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `contact-form`   | Formspree answered 2xx to the contact form (`contact-form.tsx`, after `setSuccess(true)`)                                                             | none (the form has no subject/need field)                                                                                             |
-| `contact-direct` | click on any `tel:` / `mailto:` link (contact page, footer, legal pages, contact form error)                                                          | `channel`: `phone` / `email`                                                                                                          |
-| `cgv-download`   | click on `/pdf/CGV.pdf` (CGV page)                                                                                                                    | none                                                                                                                                  |
-| `project-view`   | click on a project link in `ProjectList` (`/projets`, `/technologies/[slug]`) or `ProjectCard` (related projects), marked with `data-analytics-event` | `slug`                                                                                                                                |
-| `cta`            | click on a link with `data-analytics-event="cta"`                                                                                                     | `location`: `header`, `mobile-menu`, `home-hero`, `service-hero`, `footer-banner`, `home` (`CallToAction`), `project`, `projects-cta` |
+| Event            | Where it fires                                                                                                                                                                                    | Data                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `contact-form`   | Formspree answered 2xx to the contact form (`contact-form.tsx`, after `setSuccess(true)`)                                                                                                         | none (the form has no subject/need field)                                                                                |
+| `contact-direct` | click on any `tel:` / `mailto:` link (contact page, footer, legal pages, contact form error)                                                                                                      | `channel`: `phone` / `email`                                                                                             |
+| `cgv-download`   | click on `/pdf/CGV.pdf` (CGV page)                                                                                                                                                                | none                                                                                                                     |
+| `project-view`   | click on a project link in `ProjectList` (`/projets`, `/technologies/[slug]`), `ProjectCard` (related projects) or the home page case studies (`WhatWeBuild`), marked with `data-analytics-event` | `slug`                                                                                                                   |
+| `cta`            | click on a link with `data-analytics-event="cta"`                                                                                                                                                 | `location`: `header`, `mobile-menu`, `home-hero`, `home-faq`, `service-hero`, `footer-banner`, `project`, `projects-cta` |
 
 ### Content Management (MDX)
 
@@ -202,10 +202,12 @@ The context provider lives in `src/providers/` (`theme-provider.tsx` for next-th
 - `fade-in-when-visible.tsx` - CSS scroll-driven fade-in (server component)
 - `icons.tsx` - Centralized icon exports
 - `lightbox.tsx` - Image lightbox component
+- `learn-more.tsx` - Low-key "Pour en savoir plus : …" text link (home page links to the detail pages)
 - `mdx-image.tsx` - Image component for MDX content (`MDXImage`)
 - `mockup.tsx` - Device mockup (`LaptopMockup`)
 - `pagination.tsx` - Server-side pagination component
 - `project-scope-badge.tsx` - Specialized badge for project scope
+- `callout.tsx` - Highlighted paragraph on a light primary background (home page key messages)
 - `card-grid.tsx` - Wrapping row of cards (2 or 3 per row) that centers an incomplete last row, or a single card
 - `section.tsx` / `section-header.tsx` / `section-title.tsx` - Section layout components; `SectionHeader` takes an `eyebrow` (badge above the title) and a `description` (line under it), the same on every page
 
@@ -215,7 +217,7 @@ The context provider lives in `src/providers/` (`theme-provider.tsx` for next-th
 - `hero-section.tsx` - Hero section wrapper
 - `project-list.tsx` - Project cards grid
 - `project-card.tsx` - Compact project card, for the related projects of a project page (`getRelatedProjects()`)
-- `service-card.tsx` - Service page card (home page services, technology pages)
+- `service-card.tsx` - Service page card (technology pages)
 - `projects-content.tsx` - Search result count, project list and pagination
 - `projects-hero.tsx` - Projects page hero with search
 - `projects-cta.tsx` - Projects call-to-action section
@@ -224,8 +226,6 @@ The context provider lives in `src/providers/` (`theme-provider.tsx` for next-th
 - `search-form.tsx` / `search-input.tsx` - Debounced search box that writes the `search` query param
 - `markdown.tsx` - MDX content renderer with custom components
 - `contact-form.tsx` - Contact form with react-hook-form validation
-- `clients-section.tsx` - Clients showcase section
-- `call-to-action.tsx` - Generic CTA component
 - `json-ld.tsx` - JSON-LD structured data component
 - `analytics.tsx` - Registers the Umami goal click listener (`src/utils/analytics.ts`)
 - `theme-toggle.tsx` - Dark/light theme toggle
@@ -282,7 +282,6 @@ Forms use **react-hook-form** with a custom hook pattern:
 - `technology.ts` - Technology metadata handling
 - `client.ts` - Client metadata handling
 - `url.ts` - Base/canonical URL helpers (`NEXT_PUBLIC_SITE_URL`, then `VERCEL_URL`, then localhost) and project filter query params
-- `employees.ts` - `getTotalEmployeeHours()` for the home page key figures
 - `open-source.ts` - The open-source packages (French descriptions, technology slugs). A package without documentation site yet has `docsSite: false`; once its site is published, add it to `packages.js` in github.com/silarhi/docs-kit (the English registry) and drop the flag
 - `analytics.ts` - Umami `track()` helper and the link classifier behind the goal events
 

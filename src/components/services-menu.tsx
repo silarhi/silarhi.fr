@@ -120,15 +120,6 @@ export default function ServicesMenu({ services, accentClass, hoverAccentClass }
                         )
                     })}
                 </ul>
-                <div className="border-border mt-2 border-t px-4 pt-3 pb-2">
-                    <Link
-                        href="/#services"
-                        onClick={() => setOpen(false)}
-                        className="text-primary dark:text-primary-light text-sm font-medium"
-                    >
-                        Tout ce que nous faisons (et ne faisons pas)
-                    </Link>
-                </div>
             </div>
         </div>
     )
