@@ -4,9 +4,6 @@ import Button from '@/components/ui/button'
 import { ArrowRight } from '@/components/ui/icons'
 import Section from '@/components/ui/section'
 
-// Named under the calls to action: the best-known clients, not the whole list
-const CLIENT_NAMES = ['Airbus', 'Latécoère', 'Noous', 'Scan4All']
-
 // No entrance animation: the h1 is the LCP element
 export default function HomeHero() {
     return (
@@ -43,16 +40,6 @@ export default function HomeHero() {
                             Voir nos réalisations
                         </Button>
                     </div>
-                    <p className="border-border text-foreground/70 mb-0 border-t pt-6">
-                        Depuis 2018, pour{' '}
-                        {CLIENT_NAMES.map((name, index) => (
-                            <span key={name}>
-                                <strong className="text-foreground">{name}</strong>
-                                {index < CLIENT_NAMES.length - 1 && ', '}
-                            </span>
-                        ))}{' '}
-                        et d'autres entreprises, de la PME au grand compte.
-                    </p>
                 </div>
                 <AppIllustration />
             </div>
