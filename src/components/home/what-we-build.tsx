@@ -77,7 +77,7 @@ export default async function WhatWeBuild({ projectCount }: { projectCount: numb
                 eyebrow="Ce que nous développons"
                 title={
                     <span>
-                        Des applications web, <span className="text-primary">rien à installer</span>
+                        Des solutions pensées pour <span className="text-primary">votre réussite</span>
                     </span>
                 }
                 description="Accessibles depuis n'importe quel navigateur, avec une seule version à maintenir."
