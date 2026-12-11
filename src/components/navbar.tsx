@@ -49,7 +49,6 @@ export default function Navbar({ services }: NavbarProps) {
     const closeButtonRef = useRef<HTMLButtonElement>(null)
 
     const pathname = usePathname()
-    const isHomePage = pathname === '/'
 
     // Past one bar height the navbar floats (fixed, dark); up to two bar heights it slides down and fades in.
     // The slide is written straight to the element once per frame: React only re-renders when `floating` flips.
@@ -130,9 +129,9 @@ export default function Navbar({ services }: NavbarProps) {
         }
     }, [mobileMenuOpen])
 
-    // The yellow accent only reads on the dark bars (home hero, floating bar, dark mode): on the light background of
-    // the other pages it is 1.4:1, so the active and hovered links take the primary blue there
-    const onLightBar = !floating && !isHomePage
+    // The yellow accent only reads on the dark bars (floating bar, dark mode): on the light background of the pages
+    // it is 1.4:1, so the active and hovered links take the primary blue there
+    const onLightBar = !floating
     const accentClass = onLightBar ? 'text-primary dark:text-secondary' : 'text-secondary'
     const hoverAccentClass = onLightBar ? 'hover:text-primary dark:hover:text-secondary' : 'hover:text-secondary'
 
@@ -142,8 +141,8 @@ export default function Navbar({ services }: NavbarProps) {
                 id="app-navbar"
                 className={cn('absolute top-0 right-0 left-0 z-50 transition-opacity print:hidden', {
                     fixed: floating,
-                    'text-surface dark:text-foreground': floating || (isHomePage && !floating),
-                    'text-dark dark:text-foreground': !floating && !isHomePage,
+                    'text-surface dark:text-foreground': floating,
+                    'text-dark dark:text-foreground': !floating,
                     'bg-surface-dark': floating,
                     'bg-transparent': !floating,
                 })}
@@ -177,7 +176,7 @@ export default function Navbar({ services }: NavbarProps) {
                                 ref={menuToggleRef}
                                 type="button"
                                 className={cn(
-                                    'cursor-pointer rounded-lg p-2 text-inherit transition-colors duration-200',
+                                    'cursor-pointer rounded-lg p-2 text-inherit transition-colors duration-200 pointer-coarse:p-3',
                                     'hover:bg-primary/10 dark:hover:bg-primary-light/10'
                                 )}
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -278,7 +277,7 @@ export default function Navbar({ services }: NavbarProps) {
                             ref={closeButtonRef}
                             type="button"
                             className={cn(
-                                'cursor-pointer rounded-lg p-2 transition-colors duration-200',
+                                'cursor-pointer rounded-lg p-2 transition-colors duration-200 pointer-coarse:p-3',
                                 'hover:bg-primary/10 dark:hover:bg-primary-light/10'
                             )}
                             onClick={() => setMobileMenuOpen(false)}

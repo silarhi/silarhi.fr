@@ -204,7 +204,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         <div className="mt-12 text-center">
                             <Link
                                 href={projectsLink.href}
-                                className="text-primary hover:text-primary-dark group inline-flex items-center gap-2 text-lg font-medium transition-colors"
+                                className="tap-target text-primary hover:text-primary-dark group inline-flex items-center gap-2 text-lg font-medium transition-colors"
                             >
                                 {projectsLink.label}
                                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
