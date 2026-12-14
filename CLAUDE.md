@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
@@ -20,7 +22,7 @@ SILARHI.fr is the official website for SILARHI, a web development agency based i
 - **Theming**: next-themes 0.4
 - **Utilities**: clsx 2, tailwind-merge 3, use-debounce 10
 - **Tooling**: Biome 2 (JS/TS lint + format), Prettier 3 (CSS/Markdown/MDX/YAML only), Knip 6, size-limit, Husky + lint-staged
-- **CI**: GitHub Actions (Node 24)
+- **CI**: GitHub Actions (Node 26)
 - **Hosting**: Vercel, behind Cloudflare
 
 ## Development Commands
@@ -74,7 +76,7 @@ pnpm build && pnpm start -p 3123
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=public/pdf/CGV.pdf http://localhost:3123/conditions-generales-de-vente
 ```
 
-**IMPORTANT**: Always run `pnpm knip` along with `pnpm lint` and `pnpm typecheck` to ensure code quality. Knip detects:
+Run `pnpm knip` along with `pnpm lint` and `pnpm typecheck`. Knip detects:
 
 - Unused files, exports, and types
 - Unused or unlisted dependencies in package.json
@@ -118,13 +120,13 @@ Dynamic routes (`projets/[slug]`, `technologies/[slug]`, `[slug]`) are pre-rende
 
 `src/utils/analytics.ts` holds the `track()` helper and a delegated click listener, registered by `<Analytics />` (`src/components/analytics.tsx`, mounted in the root layout with the Umami script) and classifying links by their href. Tracked elements are marked with our own attributes, the same convention on all the owner's sites: `data-analytics-event="<name>"` plus one `data-analytics-<prop>="<value>"` per property (e.g. `data-analytics-event="cta" data-analytics-location="header"`); the listener collects them and calls `track(name, data)`. Only `analytics.ts` knows about `window.umami`, so the markup never names the analytics tool. Never use Umami's `data-umami-event`: its click handler calls `preventDefault()` then sets `location.href`, which turns a `next/link` navigation into a full reload. Each event is a goal to create in Umami (Reports → Goals, type "Event"):
 
-| Event            | Where it fires                                                                                                                                                                                    | Data                                                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `contact-form`   | Formspree answered 2xx to the contact form (`contact-form.tsx`, after `setSuccess(true)`)                                                                                                         | none (the form has no subject/need field)                                                                                |
-| `contact-direct` | click on any `tel:` / `mailto:` link (contact page, footer, legal pages, contact form error)                                                                                                      | `channel`: `phone` / `email`                                                                                             |
-| `cgv-download`   | click on `/pdf/CGV.pdf` (CGV page)                                                                                                                                                                | none                                                                                                                     |
-| `project-view`   | click on a project link in `ProjectList` (`/projets`, `/technologies/[slug]`), `ProjectCard` (related projects) or the home page case studies (`WhatWeBuild`), marked with `data-analytics-event` | `slug`                                                                                                                   |
-| `cta`            | click on a link with `data-analytics-event="cta"`                                                                                                                                                 | `location`: `header`, `mobile-menu`, `home-hero`, `home-faq`, `service-hero`, `footer-banner`, `project`, `projects-cta` |
+| Event            | Where it fires                                                                                                                                                                                                                 | Data                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `contact-form`   | Formspree answered 2xx to the contact form (`contact-form.tsx`, after `setSuccess(true)`)                                                                                                                                      | none (the form has no subject/need field)                                                                                |
+| `contact-direct` | click on any `tel:` / `mailto:` link (contact page, footer, legal pages, contact form error)                                                                                                                                   | `channel`: `phone` / `email`                                                                                             |
+| `cgv-download`   | click on `/pdf/CGV.pdf` (CGV page)                                                                                                                                                                                             | none                                                                                                                     |
+| `project-view`   | click on a project link in `ProjectList` (`/projets`, `/technologies/[slug]`, the service pages `/[slug]`), `ProjectCard` (related projects) or the home page case studies (`WhatWeBuild`), marked with `data-analytics-event` | `slug`                                                                                                                   |
+| `cta`            | click on a link with `data-analytics-event="cta"`                                                                                                                                                                              | `location`: `header`, `mobile-menu`, `home-hero`, `home-faq`, `service-hero`, `footer-banner`, `project`, `projects-cta` |
 
 ### Content Management (MDX)
 
@@ -321,7 +323,7 @@ Forms use **react-hook-form** with a custom hook pattern:
 
 ### Icons
 
-- **ALWAYS import icons from `@/components/ui/icons.tsx`** instead of directly from `react-icons`
+- Import icons from `@/components/ui/icons.tsx` instead of directly from `react-icons`
 - The icons file provides a centralized, curated set of Lucide icons via `react-icons/lu`
 - Available icons: `Download`, `Expand`, `Map`, `Clock`, `Phone`, `Person`, `Envelope`, `Check`, `ChevronDown`, `XMark`, `FilterIcon`, `ArrowLeft`, `ArrowRight`, `FileText`, `Calendar`, `Repeat`, `Code`, `Zap`, `Moon`, `SunMoon`, `Sun`, `House`, `Landmark`, `ShieldCheck`, `Cookie`
 - Custom SVG icons: `MenuToggle`, `Spinner`, `Search`, `XCircle`, `ChevronLeft`, `ChevronRight`
@@ -334,12 +336,12 @@ Forms use **react-hook-form** with a custom hook pattern:
 
 - Use **Tailwind CSS** utility classes exclusively
 - Follow SILARHI design system: rounded corners, soft shadows, generous spacing
-- **ALWAYS use `cn()` utility** from `@/utils/lib` for conditional class composition
-- **ALWAYS use object syntax** for conditional classes in `cn()`:
+- Use the `cn()` utility from `@/utils/lib` for conditional class composition
+- Use object syntax for conditional classes in `cn()`:
     - ✅ Good: `cn('base-classes', { 'conditional-class': condition })`
     - ❌ Bad: `className={\`base-classes ${condition ? 'conditional-class' : ''}\``
     - ❌ Bad: `className={condition ? 'class-a' : 'class-b'}`
-- **Never use template literals or ternaries** for dynamic className - always use `cn()` with object syntax
+- Don't use template literals or ternaries for dynamic className: use `cn()` with object syntax
 - **Compute classes inline** - avoid storing className in intermediate constants before passing to `cn()`
 
 ### Accessibility & SEO
@@ -373,7 +375,7 @@ Forms use **react-hook-form** with a custom hook pattern:
 3. Do not wrap the page in `DefaultLayout`: the root layout already applies it (navbar + footer) to every page
 4. For dynamic routes, implement `generateStaticParams()` for static generation
 5. **Update sitemap** (`src/app/sitemap.ts`):
-    - For static pages: Add entry to `staticPages` array with appropriate priority and change frequency
+    - For static pages: Add an entry to the array returned by `sitemap()` with appropriate priority and change frequency (legal pages come from `LEGAL_PAGE_UPDATES`)
     - For dynamic routes: Import utility function (e.g., `getAllTechnologies`), fetch data, and map to sitemap entries
     - Example priorities: homepage (1.0), main pages (0.8), detail pages (0.6-0.7), legal (0.3)
 
@@ -386,7 +388,7 @@ Forms use **react-hook-form** with a custom hook pattern:
 
 ## CI & Deployment
 
-The site is deployed on **Vercel**, behind **Cloudflare**. GitHub Actions workflows (`.github/workflows/`, all on Node 24):
+The site is deployed on **Vercel**, behind **Cloudflare**. GitHub Actions workflows (`.github/workflows/`, all on Node 26):
 
 - `continuous-integration.yml` - On pull requests and pushes to `main`: `pnpm lint-ci` (Lint job) and `pnpm test` (Test job), plus a `CI passed` aggregate job
 - `bundle-size.yml` - On pull requests to `main`: builds the base and PR branches, runs `size-limit` (`.size-limit.json`: 500 kB JS / 100 kB CSS gzipped) and posts a comparison comment
