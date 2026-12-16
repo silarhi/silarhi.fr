@@ -97,7 +97,9 @@ export default function Lightbox({ src, blurDataURL, alt, isOpen, onClose }: Lig
                     alt={alt}
                     fill
                     className="rounded-lg object-contain"
-                    priority
+                    // Mounted on a click to see it: fetched right away, ahead of anything else
+                    loading="eager"
+                    fetchPriority="high"
                     sizes="90vw"
                     placeholder={blurDataURL ? 'blur' : 'empty'}
                     blurDataURL={blurDataURL}
