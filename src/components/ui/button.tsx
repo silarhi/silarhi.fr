@@ -1,7 +1,8 @@
-import clsx from 'clsx'
 import Link, { type LinkProps } from 'next/link'
 import type React from 'react'
 import { type ButtonHTMLAttributes, forwardRef, type ReactNode } from 'react'
+
+import { cn } from '@/utils/lib'
 
 interface ButtonBaseProps {
     variant?:
@@ -14,8 +15,6 @@ interface ButtonBaseProps {
         | 'outline-primary'
         | 'link'
     size?: 'xs' | 'sm' | 'md' | 'lg'
-    /** `pill` rounds the ends fully (technology chips) */
-    shape?: 'rounded' | 'pill'
     children: ReactNode
     disabled?: boolean
     className?: string
@@ -34,23 +33,9 @@ interface ButtonAsLink extends ButtonBaseProps, Omit<LinkProps, 'children'> {
 type ButtonProps = ButtonAsButton | ButtonAsLink
 
 const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
-    (
-        {
-            variant = 'primary',
-            size = 'md',
-            shape = 'rounded',
-            as,
-            href,
-            scroll,
-            className,
-            children,
-            disabled,
-            ...props
-        },
-        ref
-    ) => {
+    ({ variant = 'primary', size = 'md', as, href, scroll, className, children, disabled, ...props }, ref) => {
         const baseClasses =
-            'hover:no-underline inline-flex items-center justify-center gap-2 font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+            'cursor-pointer hover:no-underline inline-flex items-center justify-center gap-2 font-medium rounded transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
         const variantClasses = {
             primary:
@@ -76,16 +61,10 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
             lg: 'px-6 py-3 text-lg',
         }
 
-        // clsx, not cn(): the button reaches the browser bundle, which leaves tailwind-merge out. No two classes may
-        // set the same property, so each one is picked by a condition (shape, disabled, the ring offset of outline-light)
-        const classes = clsx(
+        const classes = cn(
             baseClasses,
             {
-                'cursor-pointer': !disabled,
                 'opacity-50 cursor-not-allowed pointer-events-none': disabled,
-                rounded: shape === 'rounded',
-                'rounded-full': shape === 'pill',
-                'focus-visible:ring-offset-background': variant !== 'outline-light',
             },
             variantClasses[variant],
             sizeClasses[size],

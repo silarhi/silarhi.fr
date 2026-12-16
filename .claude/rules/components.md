@@ -56,7 +56,7 @@ Components follow these patterns:
 
 - Functional components with TypeScript interfaces for props
 - Default exports preferred
-- Tailwind CSS for styling with `cn()` utility (clsx + tailwind-merge) for class composition; client components and the modules they import use `clsx` instead (see `styling.md`)
+- Tailwind CSS for styling with `cn()` utility (clsx + tailwind-merge) for class composition
 - Client components explicitly marked with `'use client'` (e.g., forms, animations, search)
 - Server components by default (leverage React Server Components)
 

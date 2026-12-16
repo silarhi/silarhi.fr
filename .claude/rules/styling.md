@@ -11,18 +11,12 @@ paths:
 
 - Use **Tailwind CSS** utility classes exclusively
 - Follow SILARHI design system: rounded corners, soft shadows, generous spacing
-- Use the `cn()` utility from `@/utils/lib` for conditional class composition in server components
-- **Client bundle: `clsx`, never `cn()`**. `cn()` runs tailwind-merge (~9 kB gzipped), which must stay out of the
-  browser. In a `'use client'` file and in every module one imports (`ui/button`, `ui/badge`, `ui/icons`,
-  `components/forms/*`…), import `clsx` from `clsx` with the same object syntax. Nothing merges the classes there, so
-  no two classes of an element may set the same property: pick each one with a condition
-  (`{ absolute: !floating, fixed: floating }`), and give `Button` / `Badge` a prop or a variant (`shape="pill"`,
-  `variant="solid"`) rather than a `className` that overrides their colours, padding or radius
-- Use object syntax for conditional classes in `cn()` / `clsx()`:
+- Use the `cn()` utility from `@/utils/lib` for conditional class composition
+- Use object syntax for conditional classes in `cn()`:
     - ✅ Good: `cn('base-classes', { 'conditional-class': condition })`
     - ❌ Bad: `className={\`base-classes ${condition ? 'conditional-class' : ''}\``
     - ❌ Bad: `className={condition ? 'class-a' : 'class-b'}`
-- Don't use template literals or ternaries for dynamic className: use `cn()` (or `clsx()` in the client bundle) with object syntax
+- Don't use template literals or ternaries for dynamic className: use `cn()` with object syntax
 - **Compute classes inline** - avoid storing className in intermediate constants before passing to `cn()`
 
 ## Fonts

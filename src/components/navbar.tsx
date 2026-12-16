@@ -1,6 +1,5 @@
 'use client'
 
-import clsx from 'clsx'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -12,6 +11,7 @@ import ThemeToggle from '@/components/theme-toggle'
 import Button from '@/components/ui/button'
 import { MenuToggle } from '@/components/ui/icons'
 import logo from '@/public/images/logo-4096.png'
+import { cn } from '@/utils/lib'
 
 interface MenuItem {
     href: string
@@ -139,8 +139,7 @@ export default function Navbar({ services }: NavbarProps) {
         <>
             <nav
                 id="app-navbar"
-                className={clsx('top-0 right-0 left-0 z-50 transition-opacity print:hidden', {
-                    absolute: !floating,
+                className={cn('absolute top-0 right-0 left-0 z-50 transition-opacity print:hidden', {
                     fixed: floating,
                     'text-surface dark:text-foreground': floating,
                     'text-dark dark:text-foreground': !floating,
@@ -153,7 +152,7 @@ export default function Navbar({ services }: NavbarProps) {
                     <div className="flex items-center justify-between py-3">
                         <Link
                             href="/"
-                            className={clsx(
+                            className={cn(
                                 'flex items-center space-x-2 text-inherit transition-colors duration-300 hover:no-underline',
                                 hoverAccentClass
                             )}
@@ -164,11 +163,11 @@ export default function Navbar({ services }: NavbarProps) {
                                 height={60}
                                 // Above the fold on every page, but small and never the LCP: no preload, just no lazy loading
                                 loading="eager"
-                                className={clsx('h-14 w-auto', {
+                                className={cn('h-14 w-auto', {
                                     'max-h-10': floating,
                                 })}
                             />
-                            <span className={clsx('text-xl', montserrat.className)}>SILARHI</span>
+                            <span className={cn('text-xl', montserrat.className)}>SILARHI</span>
                         </Link>
 
                         {/* Mobile menu button and theme toggle */}
@@ -177,7 +176,7 @@ export default function Navbar({ services }: NavbarProps) {
                             <button
                                 ref={menuToggleRef}
                                 type="button"
-                                className={clsx(
+                                className={cn(
                                     'cursor-pointer rounded-lg p-2 text-inherit transition-colors duration-200 pointer-coarse:p-3',
                                     'hover:bg-primary/10 dark:hover:bg-primary-light/10'
                                 )}
@@ -205,13 +204,10 @@ export default function Navbar({ services }: NavbarProps) {
                                         href={item.href}
                                         {...externalProps(item)}
                                         aria-current={isActivePath(pathname, item) ? 'page' : undefined}
-                                        className={clsx(
-                                            'transition-colors duration-300 hover:no-underline',
+                                        className={cn(
+                                            'text-inherit transition-colors duration-300 hover:no-underline',
                                             hoverAccentClass,
-                                            {
-                                                'text-inherit': !isActivePath(pathname, item),
-                                                [accentClass]: isActivePath(pathname, item),
-                                            }
+                                            { [accentClass]: isActivePath(pathname, item) }
                                         )}
                                     >
                                         {item.label}
@@ -240,14 +236,14 @@ export default function Navbar({ services }: NavbarProps) {
             {/* Mobile menu */}
             <div
                 // Visible at once when opening (so focus can move in), hidden only after the slide-out when closing
-                className={clsx('fixed inset-0 z-60 lg:hidden', {
+                className={cn('fixed inset-0 z-60 lg:hidden', {
                     'invisible transition-[visibility] duration-200': !mobileMenuOpen,
                 })}
                 inert={!mobileMenuOpen}
             >
                 {/* Backdrop with fade transition */}
                 <div
-                    className={clsx('bg-overlay fixed inset-0 transition-opacity duration-200', {
+                    className={cn('bg-overlay fixed inset-0 transition-opacity duration-200', {
                         'opacity-100': mobileMenuOpen,
                         'opacity-0': !mobileMenuOpen,
                     })}
@@ -260,7 +256,7 @@ export default function Navbar({ services }: NavbarProps) {
                     role="dialog"
                     aria-modal="true"
                     aria-label="Menu"
-                    className={clsx(
+                    className={cn(
                         'bg-surface dark:bg-surface-dark fixed top-0 bottom-0 left-0 flex w-80 flex-col shadow-xl transition-transform duration-200 ease-in-out',
                         {
                             'translate-x-0': mobileMenuOpen,
@@ -276,12 +272,12 @@ export default function Navbar({ services }: NavbarProps) {
                             onClick={() => setMobileMenuOpen(false)}
                         >
                             <Image src={logo} alt="SILARHI" height={40} className="h-10 w-auto" placeholder="blur" />
-                            <span className={clsx('text-lg', montserrat.className)}>SILARHI</span>
+                            <span className={cn('text-lg', montserrat.className)}>SILARHI</span>
                         </Link>
                         <button
                             ref={closeButtonRef}
                             type="button"
-                            className={clsx(
+                            className={cn(
                                 'cursor-pointer rounded-lg p-2 transition-colors duration-200 pointer-coarse:p-3',
                                 'hover:bg-primary/10 dark:hover:bg-primary-light/10'
                             )}
@@ -306,7 +302,7 @@ export default function Navbar({ services }: NavbarProps) {
                                                 item={{ href: `/${service.slug}`, label: service.title }}
                                                 active={pathname === `/${service.slug}`}
                                                 onNavigate={() => setMobileMenuOpen(false)}
-                                                compact
+                                                className="py-2.5 text-sm"
                                             />
                                         </li>
                                     ))}
@@ -351,23 +347,24 @@ interface MobileMenuLinkProps {
     item: MenuItem
     active: boolean
     onNavigate: () => void
-    /** Tighter and smaller: the service pages, listed under their own heading */
-    compact?: boolean
+    className?: string
 }
 
-function MobileMenuLink({ item, active, onNavigate, compact = false }: MobileMenuLinkProps) {
+function MobileMenuLink({ item, active, onNavigate, className }: MobileMenuLinkProps) {
     return (
         <Link
             href={item.href}
             {...externalProps(item)}
             aria-current={active ? 'page' : undefined}
             onClick={onNavigate}
-            className={clsx('block rounded px-4 transition-colors hover:no-underline', {
-                'py-3': !compact,
-                'py-2.5 text-sm': compact,
-                'bg-primary-light text-surface dark:bg-primary dark:text-surface': active,
-                'text-inherit hover:bg-primary/10 dark:hover:bg-primary-light/10': !active,
-            })}
+            className={cn(
+                'block rounded px-4 py-3 text-inherit transition-colors hover:no-underline',
+                {
+                    'bg-primary-light text-surface dark:bg-primary dark:text-surface': active,
+                    'hover:bg-primary/10 dark:hover:bg-primary-light/10': !active,
+                },
+                className
+            )}
         >
             {item.label}
         </Link>

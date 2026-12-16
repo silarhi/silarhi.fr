@@ -1,11 +1,11 @@
 'use client'
 
-import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { ChevronDown } from '@/components/ui/icons'
+import { cn } from '@/utils/lib'
 
 export interface NavService {
     slug: string
@@ -74,16 +74,16 @@ export default function ServicesMenu({ services, accentClass, hoverAccentClass }
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen(!open)}
-                className={clsx(
-                    'flex cursor-pointer items-center gap-1 transition-colors duration-300',
+                className={cn(
+                    'flex cursor-pointer items-center gap-1 text-inherit transition-colors duration-300',
                     hoverAccentClass,
-                    { 'text-inherit': !(isActive || open), [accentClass]: isActive || open }
+                    { [accentClass]: isActive || open }
                 )}
             >
                 Services
                 <ChevronDown
                     aria-hidden="true"
-                    className={clsx('size-4 transition-transform duration-200', { 'rotate-180': open })}
+                    className={cn('size-4 transition-transform duration-200', { 'rotate-180': open })}
                 />
             </button>
 
@@ -103,7 +103,7 @@ export default function ServicesMenu({ services, accentClass, hoverAccentClass }
                                     href={href}
                                     onClick={() => setOpen(false)}
                                     aria-current={isCurrent ? 'page' : undefined}
-                                    className={clsx(
+                                    className={cn(
                                         'block rounded-xl px-4 py-3 text-inherit transition-colors hover:no-underline',
                                         {
                                             'bg-primary/10 dark:bg-primary-light/20': isCurrent,

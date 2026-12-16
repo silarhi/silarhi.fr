@@ -1,6 +1,5 @@
 'use client'
 
-import clsx from 'clsx'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
@@ -8,6 +7,7 @@ import { useState } from 'react'
 import Badge from '@/components/ui/badge'
 import Button from '@/components/ui/button'
 import { FilterIcon } from '@/components/ui/icons'
+import { cn } from '@/utils/lib'
 import { type FilterType, getActiveFilter } from '@/utils/url'
 
 interface FilterOption {
@@ -89,10 +89,7 @@ export default function ProjectFilters({ technologies, categories, industries, c
             <div className="flex flex-wrap items-center gap-3">
                 <FilterIcon
                     aria-hidden="true"
-                    className={clsx('h-5 w-5', {
-                        'text-foreground/80': !hasActiveFilters,
-                        'text-primary': hasActiveFilters,
-                    })}
+                    className={cn('text-foreground/80 h-5 w-5', { 'text-primary': hasActiveFilters })}
                 />
                 Filtrer par&nbsp;:
                 <Button
@@ -149,8 +146,10 @@ export default function ProjectFilters({ technologies, categories, industries, c
                             aria-current={activeFilterValue === filter.slug ? 'true' : undefined}
                         >
                             <Badge
-                                variant={activeFilterValue === filter.slug ? 'solid' : 'outline-primary'}
-                                className={clsx({ 'scale-105 shadow-md': activeFilterValue === filter.slug })}
+                                variant={activeFilterValue === filter.slug ? 'primary' : 'outline-primary'}
+                                className={cn({
+                                    'bg-primary text-surface scale-105 shadow-md': activeFilterValue === filter.slug,
+                                })}
                             >
                                 {filter.name}
                                 <span className="text-xs opacity-70">({filter.projectCount})</span>
