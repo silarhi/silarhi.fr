@@ -51,7 +51,7 @@ export default function Methodology() {
                         De l'idée à la mise en production, <span className="text-primary">par étapes</span>
                     </span>
                 }
-                description="Tout commence par un premier échange et un devis gratuit. Vous validez chaque étape avant de passer à la suivante."
+                description="Tout commence par un premier échange et un devis gratuit. Vous validez ensuite chaque étape avant de passer à la suivante."
             />
             <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {STEPS.map((step, index) => (
