@@ -64,5 +64,6 @@
             "bracketSpacing": true,
             "quoteProperties": "asNeeded"
         }
-    }
+    },
+    "plugins": ["./biome-plugins/implicit-boolean.grit"]
 }

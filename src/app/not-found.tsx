@@ -39,7 +39,9 @@ export default async function NotFound() {
                                 alt="Page non trouvée"
                                 width={400}
                                 height={300}
-                                priority
+                                // The LCP of the 404 page
+                                loading="eager"
+                                fetchPriority="high"
                                 className="w-full max-w-md"
                             />
                         </div>

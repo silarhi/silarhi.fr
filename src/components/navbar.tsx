@@ -161,7 +161,8 @@ export default function Navbar({ services }: NavbarProps) {
                                 src={logo}
                                 alt="SILARHI"
                                 height={60}
-                                priority={true}
+                                // Above the fold on every page, but small and never the LCP: no preload, just no lazy loading
+                                loading="eager"
                                 className={cn('h-14 w-auto', {
                                     'max-h-10': floating,
                                 })}
@@ -283,7 +284,7 @@ export default function Navbar({ services }: NavbarProps) {
                             onClick={() => setMobileMenuOpen(false)}
                             aria-label="Fermer le menu"
                         >
-                            <MenuToggle className="h-5 w-5" open={true} />
+                            <MenuToggle className="h-5 w-5" open />
                         </button>
                     </div>
 

@@ -22,6 +22,8 @@ paths:
 ## Fonts
 
 - Fonts configured in `src/app/fonts.ts` via `next/font/google`: Lato (body, `--body-font`) and Montserrat (brand, `--brand-font`)
+- Lato loads only weights 400 and 700, each preloaded: using another weight (`font-light`, …) means adding it there
+- Montserrat only draws the "SILARHI" wordmark (navbar, footer): weight 400, not preloaded
 
 ## Animations
 
