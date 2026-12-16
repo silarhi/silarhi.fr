@@ -17,7 +17,7 @@ The goal is to maintain **clean, modern, and performant code**, with attention t
 - **Animation:** CSS only, no animation library (`FadeInWhenVisible` is a CSS scroll-driven fade, below the fold only; Tailwind `animate-*` theme tokens elsewhere)
 - **Tooling:** Biome (JS/TS/JSON), Prettier (CSS/MD/MDX/YAML), Knip
 - **Hosting:** Vercel, behind Cloudflare
-- **CI/CD:** GitHub Actions (Node 24)
+- **CI/CD:** GitHub Actions (Node 26)
 
 ## 🔍 Code Quality Checks
 

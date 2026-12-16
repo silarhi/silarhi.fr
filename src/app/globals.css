@@ -161,9 +161,31 @@
         text-decoration-line: none;
     }
 
-    a:hover {
-        color: var(--color-primary-light);
-        text-decoration-line: underline;
+    /* Mouse only, like Tailwind's hover: variant: a tap on a touch screen leaves the link in :hover, and the
+       hover:no-underline of cards and buttons would not apply there to undo the underline */
+    @media (hover: hover) {
+        a:hover {
+            color: var(--color-primary-light);
+            text-decoration-line: underline;
+        }
+    }
+}
+
+/* 👆 TAP TARGET — on touch screens, a small standalone link (text link, breadcrumb, "Voir tous…") gets an
+   invisible 44px-high touch area, centred on it, without changing the layout. Not for links stacked closer than
+   44px (footer lists, tags): those get more padding under pointer-coarse: instead, or their areas would overlap. */
+@utility tap-target {
+    position: relative;
+
+    @media (pointer: coarse) {
+        &::after {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            top: 50%;
+            height: max(100%, 44px);
+            translate: 0 -50%;
+        }
     }
 }
 

@@ -39,7 +39,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
                 type="button"
                 aria-label="Changer de thème"
                 className={cn(
-                    'cursor-pointer rounded-lg p-2 transition-colors duration-200',
+                    'cursor-pointer rounded-lg p-2 transition-colors duration-200 pointer-coarse:p-3',
                     'hover:bg-primary/10 dark:hover:bg-primary-light/10',
                     className
                 )}
@@ -60,7 +60,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
             type="button"
             onClick={toggleTheme}
             className={cn(
-                'relative cursor-pointer rounded-lg p-2 transition-colors duration-200',
+                'relative cursor-pointer rounded-lg p-2 transition-colors duration-200 pointer-coarse:p-3',
                 'hover:bg-primary/10 dark:hover:bg-primary-light/10',
                 className
             )}
@@ -75,7 +75,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
             />
             {/* Sun - visible in dark mode */}
             <Sun
-                className={cn('absolute top-2 left-2 h-5 w-5 transition-all duration-300 ease-in-out', {
+                className={cn('absolute inset-0 m-auto h-5 w-5 transition-all duration-300 ease-in-out', {
                     'scale-0 rotate-90 opacity-0': isLight,
                     'scale-100 rotate-0 opacity-100': !isLight,
                 })}

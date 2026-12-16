@@ -1,0 +1,31 @@
+---
+paths:
+    - 'src/**/*.tsx'
+    - 'src/app/globals.css'
+    - 'src/app/fonts.ts'
+    - 'src/utils/lib.ts'
+    - 'postcss.config.js'
+---
+
+# Styling
+
+- Use **Tailwind CSS** utility classes exclusively
+- Follow SILARHI design system: rounded corners, soft shadows, generous spacing
+- Use the `cn()` utility from `@/utils/lib` for conditional class composition
+- Use object syntax for conditional classes in `cn()`:
+    - ✅ Good: `cn('base-classes', { 'conditional-class': condition })`
+    - ❌ Bad: `className={\`base-classes ${condition ? 'conditional-class' : ''}\``
+    - ❌ Bad: `className={condition ? 'class-a' : 'class-b'}`
+- Don't use template literals or ternaries for dynamic className: use `cn()` with object syntax
+- **Compute classes inline** - avoid storing className in intermediate constants before passing to `cn()`
+
+## Fonts
+
+- Fonts configured in `src/app/fonts.ts` via `next/font/google`: Lato (body, `--body-font`) and Montserrat (brand, `--brand-font`)
+
+## Animations
+
+- CSS only, no animation library: nothing to download or hydrate for them
+- `FadeInWhenVisible` (server component) fades its content in as it scrolls into view with a CSS scroll-driven animation (`.fade-in-on-scroll` in `globals.css`, `animation-timeline: view()`); `delay` staggers siblings. Browsers without scroll-driven animations and reduced-motion visitors get the content without the effect, never hidden. Below the fold only: above-the-fold content (heroes, the contact form, the 404 message) is rendered without it
+- The lightbox animates with `animate-lightbox-*` theme tokens and stays mounted with `data-state="closed"` while it fades out
+- Smooth scrolling enabled globally (see `src/app/layout.tsx`)

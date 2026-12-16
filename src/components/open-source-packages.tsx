@@ -20,7 +20,12 @@ export default function OpenSourcePackages({ packages }: OpenSourcePackagesProps
                         className="bg-surface dark:bg-surface-elevated border-border flex flex-col rounded-2xl border p-6 shadow-sm"
                     >
                         <h3 className="text-foreground mb-3 text-lg font-semibold">
-                            <a href={getDocsUrl(pkg)} target="_blank" rel="noopener" className="hover:text-primary">
+                            <a
+                                href={getDocsUrl(pkg)}
+                                target="_blank"
+                                rel="noopener"
+                                className="tap-target hover:text-primary"
+                            >
                                 {pkg.name}
                             </a>
                         </h3>
@@ -31,7 +36,7 @@ export default function OpenSourcePackages({ packages }: OpenSourcePackagesProps
                                     href={getDocsUrl(pkg)}
                                     target="_blank"
                                     rel="noopener"
-                                    className="text-primary hover:text-primary-dark group inline-flex min-h-6 items-center gap-1.5 font-medium"
+                                    className="text-primary hover:text-primary-dark tap-target group inline-flex min-h-6 items-center gap-1.5 font-medium"
                                 >
                                     Documentation
                                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -41,7 +46,7 @@ export default function OpenSourcePackages({ packages }: OpenSourcePackagesProps
                                 href={getGitHubUrl(pkg)}
                                 target="_blank"
                                 rel="noopener"
-                                className={cn('inline-flex min-h-6 items-center', {
+                                className={cn('tap-target inline-flex min-h-6 items-center', {
                                     'text-foreground/80 hover:text-primary': pkg.docsSite !== false,
                                     'text-primary hover:text-primary-dark group gap-1.5 font-medium':
                                         pkg.docsSite === false,
@@ -57,7 +62,7 @@ export default function OpenSourcePackages({ packages }: OpenSourcePackagesProps
                                     href={registry.url}
                                     target="_blank"
                                     rel="noopener"
-                                    className="text-foreground/80 hover:text-primary inline-flex min-h-6 items-center"
+                                    className="text-foreground/80 hover:text-primary tap-target inline-flex min-h-6 items-center"
                                 >
                                     {registry.name}
                                 </a>
