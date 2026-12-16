@@ -34,6 +34,11 @@ const nextConfig = {
         formats: ['image/avif', 'image/webp'],
     },
     poweredByHeader: false,
+    experimental: {
+        // The stylesheet (one Tailwind file, ~13 kB gzipped) goes into a <style> in the HTML instead of a <link>:
+        // first paint no longer waits for a second request. Most visits land from search on a single page.
+        inlineCss: true,
+    },
     headers: async () => [{ source: '/:path*', headers: securityHeaders }],
     redirects: async () => {
         return [
