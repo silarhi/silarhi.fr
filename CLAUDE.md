@@ -55,6 +55,8 @@ Tests are Vitest files next to the code they cover (`src/**/*.test.ts`, config i
 
 Biome formats JS/TS/JSON (4-space indent, 120 columns, single quotes, no semicolons, trailing commas es5); Prettier is only used for non-JS files. A Husky pre-commit hook runs `lint-staged`, which applies `biome check --write` to `*.{js,jsx,ts,tsx,mjs,cjs,json}` and `prettier --write` to `*.{css,scss,md,mdx,yaml,yml}`.
 
+Biome also loads the GritQL plugins of `biome-plugins/`: `implicit-boolean.grit` rejects `prop={true}` in JSX (write `prop`), the opposite of what Biome's own `noImplicitBoolean` would ask.
+
 ### Content Validation
 
 ```bash

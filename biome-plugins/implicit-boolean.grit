@@ -1,0 +1,8 @@
+language js
+
+// A true JSX attribute is written bare: <Image preload />, not <Image preload={true} />.
+// Biome only ships the opposite rule (noImplicitBoolean), hence this plugin.
+JsxAttribute() as $attribute where {
+    $attribute <: r"^[\w:-]+=\{\s*true\s*\}$",
+    register_diagnostic(span=$attribute, message="Write a true JSX attribute bare: drop the ={true}.", severity="error")
+}

@@ -288,7 +288,7 @@ export default function Navbar({ services }: NavbarProps) {
                             onClick={() => setMobileMenuOpen(false)}
                             aria-label="Fermer le menu"
                         >
-                            <MenuToggle className="h-5 w-5" open={true} />
+                            <MenuToggle className="h-5 w-5" open />
                         </button>
                     </div>
 
