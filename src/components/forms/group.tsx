@@ -1,7 +1,7 @@
+import clsx from 'clsx'
 import type { ReactNode } from 'react'
 
 import Help from '@/components/forms/help'
-import { cn } from '@/utils/lib'
 
 import Label from './label'
 
@@ -32,7 +32,7 @@ export default function Group({
             {label && (
                 <Label
                     htmlFor={id}
-                    className={cn('transition-colors duration-200', {
+                    className={clsx('transition-colors duration-200', {
                         'text-error': isInvalid,
                         'text-success': isValid,
                     })}

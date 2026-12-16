@@ -43,11 +43,7 @@ export default function ProjectList({ projects }: ProjectListProps) {
 
                             {/* Project type badge on image */}
                             <div className="absolute top-4 right-4">
-                                <ProjectScopeBadge
-                                    scope={project.scope}
-                                    size="sm"
-                                    className="text-foreground dark:text-foreground bg-surface/95 dark:bg-light/95 shadow-lg backdrop-blur-sm"
-                                />
+                                <ProjectScopeBadge scope={project.scope} size="sm" variant="overlay" />
                             </div>
                         </div>
                     )}

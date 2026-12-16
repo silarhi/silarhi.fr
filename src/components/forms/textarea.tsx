@@ -1,9 +1,9 @@
+import clsx from 'clsx'
 import type React from 'react'
 import { forwardRef } from 'react'
 import type { FieldValues } from 'react-hook-form'
 
 import type { FormFieldProps } from '@/types/forms'
-import { cn } from '@/utils/lib'
 
 import FormField from './form-field'
 
@@ -17,14 +17,14 @@ const BaseTextareaWidget = forwardRef<
     return (
         <textarea
             ref={ref}
-            className={cn(
+            className={clsx(
                 'w-full rounded-lg border px-4 py-3 text-base transition-all duration-200 ease-in-out',
                 'placeholder:text-gray-400 dark:placeholder:text-gray-300',
                 'focus:ring-4 focus:outline-none',
                 'dark:hover:border-muted hover:border-gray-400',
-                'bg-input resize-none shadow-sm',
+                'resize-none shadow-sm',
                 {
-                    'focus:border-primary focus:ring-primary/20 dark:border-border border-gray-300':
+                    'bg-input focus:border-primary focus:ring-primary/20 dark:border-border border-gray-300':
                         !isValid && !isInvalid,
                     'border-success focus:border-success focus:ring-success/20 bg-success/5 dark:bg-success/10':
                         isValid,

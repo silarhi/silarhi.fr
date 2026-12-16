@@ -1,10 +1,10 @@
 'use client'
 
+import clsx from 'clsx'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 
 import { Moon, Sun, SunMoon } from '@/components/ui/icons'
-import { cn } from '@/utils/lib'
 
 interface ThemeToggleProps {
     className?: string
@@ -38,7 +38,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
             <button
                 type="button"
                 aria-label="Changer de thème"
-                className={cn(
+                className={clsx(
                     'cursor-pointer rounded-lg p-2 transition-colors duration-200 pointer-coarse:p-3',
                     'hover:bg-primary/10 dark:hover:bg-primary-light/10',
                     className
@@ -59,7 +59,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
         <button
             type="button"
             onClick={toggleTheme}
-            className={cn(
+            className={clsx(
                 'relative cursor-pointer rounded-lg p-2 transition-colors duration-200 pointer-coarse:p-3',
                 'hover:bg-primary/10 dark:hover:bg-primary-light/10',
                 className
@@ -68,14 +68,14 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
         >
             {/* Moon - visible in light mode */}
             <Moon
-                className={cn('h-5 w-5 transition-all duration-300 ease-in-out', {
+                className={clsx('h-5 w-5 transition-all duration-300 ease-in-out', {
                     'scale-100 rotate-0 opacity-100': isLight,
                     'scale-0 -rotate-90 opacity-0': !isLight,
                 })}
             />
             {/* Sun - visible in dark mode */}
             <Sun
-                className={cn('absolute inset-0 m-auto h-5 w-5 transition-all duration-300 ease-in-out', {
+                className={clsx('absolute inset-0 m-auto h-5 w-5 transition-all duration-300 ease-in-out', {
                     'scale-0 rotate-90 opacity-0': isLight,
                     'scale-100 rotate-0 opacity-100': !isLight,
                 })}

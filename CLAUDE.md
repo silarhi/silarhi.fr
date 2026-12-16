@@ -123,7 +123,7 @@ starting something new before opening such a file, read the rule first.
 Applies everywhere, even outside those paths:
 
 - **Icons** come from `@/components/ui/icons`, never straight from `react-icons` (see `components.md`).
-- **Classes**: Tailwind utilities, composed with `cn()` and its object syntax, never a template literal or a ternary
+- **Classes**: Tailwind utilities, composed with `cn()` and its object syntax (`clsx` in client components and what they import), never a template literal or a ternary
   (see `styling.md`).
 - **Company identity** (legal form, SIRET, address, phone, email…) comes from `COMPANY_INFO`, never hard-coded in a
   page (see `utilities.md`).

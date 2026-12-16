@@ -381,7 +381,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                     size="sm"
                                     href={`/technologies/${tech.slug}`}
                                     variant="outline-primary"
-                                    className="rounded-full"
+                                    shape="pill"
                                 >
                                     {tech.name}
                                 </Button>

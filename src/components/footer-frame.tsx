@@ -1,9 +1,8 @@
 'use client'
 
+import clsx from 'clsx'
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
-
-import { cn } from '@/utils/lib'
 
 export interface FooterFrameProps {
     banner: ReactNode
@@ -17,7 +16,7 @@ export default function FooterFrame({ banner, children }: FooterFrameProps) {
 
     return (
         <footer
-            className={cn('bg-surface-dark text-dark-foreground dark:bg-background print:hidden', {
+            className={clsx('bg-surface-dark text-dark-foreground dark:bg-background print:hidden', {
                 'mt-20': !isContactPage,
             })}
         >

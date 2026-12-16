@@ -117,7 +117,7 @@ function NoProjectFound({ searchQuery, activeFilter, suggestions }: NoProjectFou
                                 href={`/projets?technology=${technology.slug}`}
                                 size="sm"
                                 variant="outline-primary"
-                                className="rounded-full"
+                                shape="pill"
                             >
                                 {technology.name}
                             </Button>

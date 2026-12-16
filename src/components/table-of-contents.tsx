@@ -1,8 +1,7 @@
 'use client'
 
+import clsx from 'clsx'
 import { useEffect, useState } from 'react'
-
-import { cn } from '@/utils/lib'
 
 interface TocItem {
     id: string
@@ -60,7 +59,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
                                 <a
                                     href={`#${item.id}`}
                                     aria-current={isActive ? 'location' : undefined}
-                                    className={cn(
+                                    className={clsx(
                                         'flex items-baseline gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:no-underline',
                                         {
                                             'bg-primary/10 text-primary dark:bg-primary-light/20 dark:text-primary-light font-semibold':

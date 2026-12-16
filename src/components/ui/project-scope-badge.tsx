@@ -6,10 +6,17 @@ import type { ProjectScope } from '@/utils/project'
 interface ProjectTypeBadgeProps {
     scope: ProjectScope
     size?: 'sm' | 'md'
+    /** `overlay` on top of a project screenshot */
+    variant?: 'secondary' | 'overlay'
     className?: string
 }
 
-export default function ProjectScopeBadge({ scope, size = 'md', className }: ProjectTypeBadgeProps) {
+export default function ProjectScopeBadge({
+    scope,
+    size = 'md',
+    variant = 'secondary',
+    className,
+}: ProjectTypeBadgeProps) {
     const scopeLabels = {
         full_development: 'Développement complet',
         feature_integration: 'Intégration de fonctionnalités',
@@ -28,7 +35,7 @@ export default function ProjectScopeBadge({ scope, size = 'md', className }: Pro
     const label = scopeLabels[scope]
     return (
         <Badge
-            variant="secondary"
+            variant={variant}
             size={size}
             icon={
                 <IconComponent

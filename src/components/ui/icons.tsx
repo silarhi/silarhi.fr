@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import type React from 'react'
 import {
     LuArrowLeft,
@@ -26,8 +27,6 @@ import {
     LuX,
     LuZap,
 } from 'react-icons/lu'
-
-import { cn } from '@/utils/lib'
 
 export const Download = LuDownload
 export const Expand = LuExpand
@@ -67,7 +66,7 @@ export function MenuToggle({ open, className, ...props }: React.SVGProps<SVGSVGE
                 y2="6"
                 strokeLinecap="round"
                 strokeWidth={2}
-                className={cn('origin-[5px_10px] transition-transform duration-200 ease-in-out', {
+                className={clsx('origin-[5px_10px] transition-transform duration-200 ease-in-out', {
                     'rotate-45': open,
                 })}
             />
@@ -79,7 +78,7 @@ export function MenuToggle({ open, className, ...props }: React.SVGProps<SVGSVGE
                 y2="12"
                 strokeLinecap="round"
                 strokeWidth={2}
-                className={cn('transition-all duration-200 ease-in-out', {
+                className={clsx('transition-all duration-200 ease-in-out', {
                     'scale-x-0 opacity-0': open,
                 })}
             />
@@ -91,7 +90,7 @@ export function MenuToggle({ open, className, ...props }: React.SVGProps<SVGSVGE
                 y2="18"
                 strokeLinecap="round"
                 strokeWidth={2}
-                className={cn('origin-[5px_14px] transition-transform duration-200 ease-in-out', {
+                className={clsx('origin-[5px_14px] transition-transform duration-200 ease-in-out', {
                     '-rotate-45': open,
                 })}
             />
