@@ -80,7 +80,6 @@ export default async function WhatWeBuild({ projectCount }: { projectCount: numb
                         Des solutions pensées pour <span className="text-primary">votre réussite</span>
                     </span>
                 }
-                description="Accessibles depuis n'importe quel navigateur, avec une seule version à maintenir."
             />
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {featured.map(({ project, ...kind }, index) => (
