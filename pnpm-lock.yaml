@@ -238,7 +238,7 @@ importers:
         version: 5.2.0
       use-debounce:
         specifier: ^10.1.1
-        version: 10.1.1(react@19.3.1)
+        version: 10.1.2(react@19.3.1)
       valibot:
         specifier: ^1.6.0
         version: 1.6.0(typescript@7.1.2)
@@ -2462,8 +2462,8 @@ packages:
   unist-util-visit@5.2.0:
     resolution: {integrity: sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==}
 
-  use-debounce@10.1.1:
-    resolution: {integrity: sha512-kvds8BHR2k28cFsxW8k3nc/tRga2rs1RHYCqmmGqb90MEeE++oALwzh2COiuBLO1/QXiOuShXoSN2ZpWnMmvuQ==}
+  use-debounce@10.1.2:
+    resolution: {integrity: sha512-q+nNvuiazCf7pr1OAj/pnQQC7fR/pusukkaH0X7cWyAWyqt6E4/Pz4YGeI+6RtGTWkrucat2AHT9Pa5BDOfyXA==}
     engines: {node: '>= 16.0.0'}
     peerDependencies:
       react: '*'
@@ -4710,7 +4710,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  use-debounce@10.1.1(react@19.3.1):
+  use-debounce@10.1.2(react@19.3.1):
     dependencies:
       react: 19.3.1
 
