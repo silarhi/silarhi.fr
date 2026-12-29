@@ -43,7 +43,7 @@
         "remark-gfm": "^4.0.1",
         "tailwind-merge": "^3.7.3",
         "unist-util-visit": "^5.2.0",
-        "use-debounce": "^10.1.1",
+        "use-debounce": "^10.1.3",
         "valibot": "^1.6.0"
     },
     "devDependencies": {
@@ -55,7 +55,7 @@
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
         "husky": "^9.1.7",
-        "knip": "^6.57.0",
+        "knip": "^6.59.0",
         "lint-staged": "^17.7.1",
         "postcss": "^8.5.35",
         "prettier": "^3.10.3",
